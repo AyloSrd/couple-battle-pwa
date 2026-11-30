@@ -19,15 +19,17 @@ type TTrackProps = {
   script: TScript;
   id: string;
   className?: string;
+  /** Decoration that assistive tech should skip (the countdown numerals). */
+  hidden?: boolean;
   children?: ReactNode;
 };
 
 /** One storyboard element: it carries its track id and, as its base style, the pose at the poster moment. */
-export const Track: FC<TTrackProps> = ({ script, id, className, children }) => {
+export const Track: FC<TTrackProps> = ({ script, id, className, hidden, children }) => {
   const track = script.tracks.find((candidate) => candidate.id === id);
   if (!track) return null;
   return (
-    <div data-track={id} className={className} style={poseStyle(track, at(track, script.poster), script.stage)}>
+    <div data-track={id} className={className} aria-hidden={hidden || undefined} style={poseStyle(track, at(track, script.poster), script.stage)}>
       {children}
     </div>
   );

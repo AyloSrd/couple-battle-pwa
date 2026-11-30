@@ -7,6 +7,7 @@ import { createSaveStore } from '@/shared/save';
 import { createSaveMemoryApi } from '@/shared/save/api/memory';
 import { createTestApp, TestProviders, type TTestApp } from '@/test/renderApp';
 import { expectSynced } from '@/test/expectSynced';
+import { gameAt, testQuestions } from '@/test/gameStates';
 import { PlayView } from './index';
 
 const solo: TRoster = [{ teamId: 't1', avatarId: 'otters', players: ['Ana', 'Bo'] }];
@@ -108,7 +109,7 @@ describe('PlayView — the machine end to end, on the save store', () => {
     expect(board?.ctx.scores).toEqual({ t1: 4 });
   });
 
-  it('Dilemma: 3-2-1 on the first question, 2-1 on the next; a match pops "+1" once, a miss pops nothing', async () => {
+  it('Dilemma: every question counts 3, 2, 1 (the first, the next ones and the one after halfway); a match pops "+1" once, a miss pops nothing', async () => {
     const deck = [q(1, 'who_of_two', 'Who snores?'), q(2, 'who_of_two', 'Who cooks?'), q(3, 'who_of_two', 'Who sings?'), q(4, 'who_of_two', 'Who naps?')];
     mountPlay('dilemma', deck);
     const numeral = () => document.querySelector('.cb-numeral')?.textContent;
@@ -118,21 +119,71 @@ describe('PlayView — the machine end to end, on the save store', () => {
         vi.advanceTimersByTime(3 * 700 + 1500 + 100);
       });
 
+    // first question: 3, then 2, then 1
     fireEvent.click(await screen.findByRole('button', { name: 'READY!' }));
     expect(numeral()).toBe('3');
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(numeral()).toBe('2');
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(numeral()).toBe('1');
     runCountdown();
     fireEvent.click(await screen.findByRole('button', { name: /MATCH/ }));
     await flush();
     expect(pop()).toHaveTextContent('+1');
 
+    // second question (not the first of the block): still 3, 2, 1
     fireEvent.click(await screen.findByRole('button', { name: 'READY!' }));
-    expect(numeral()).toBe('2'); // the repeat countdown starts at 2
+    expect(numeral()).toBe('3');
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(numeral()).toBe('2');
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(numeral()).toBe('1');
     runCountdown();
     await screen.findByRole('button', { name: /Missed/ });
     expect(pop()).toBeNull(); // the countdown unmounted it: the old "+1" never replays on resolve
     fireEvent.click(screen.getByRole('button', { name: /Missed/ }));
     await flush();
     expect(pop()).toBeNull();
+
+    // the halfway board, then the third and fourth questions: 3, 2, 1 each time
+    fireEvent.click(await screen.findByRole('button', { name: 'Next round →' }));
+    for (const verdict of [/MATCH/, /MATCH/]) {
+      fireEvent.click(await screen.findByRole('button', { name: 'READY!' }));
+      expect(numeral()).toBe('3');
+      act(() => {
+        vi.advanceTimersByTime(700);
+      });
+      expect(numeral()).toBe('2');
+      act(() => {
+        vi.advanceTimersByTime(700);
+      });
+      expect(numeral()).toBe('1');
+      runCountdown();
+      fireEvent.click(await screen.findByRole('button', { name: verdict }));
+      await flush();
+    }
+  });
+
+  it('rapid-fire keeps its short countdown: 2, then 1', async () => {
+    const app = createTestApp({ questions: testQuestions });
+    app.store.startGame(gameAt('rapidAsk'));
+    mountPlay('ultime', testQuestions, app);
+    const numeral = () => document.querySelector('.cb-numeral')?.textContent;
+
+    fireEvent.click(await screen.findByRole('button', { name: 'READY!' }));
+    expect(numeral()).toBe('2');
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
+    expect(numeral()).toBe('1');
   });
 
   it('Restart keeps the deck and moves seq on, so no event of the old game can apply', async () => {

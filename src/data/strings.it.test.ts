@@ -15,9 +15,9 @@ const dict = italian as Record<string, string>;
 const frDict = fr as Record<string, string>;
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
-/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (283 entries: the `legal.privacy` link label, the 13 new `howto.*` keys of the principles page and the 19 `intro.*` keys of the Intro screen included): the app's text. */
-const SHARED_SHA256 = 'ff8e71bbacee476bec1183dbe38d47d0d092125379cdc64a3578e302d58bceb8';
-const SHARED_COUNT = 283;
+/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (290 entries: the `legal.privacy` link label, the 13 new `howto.*` keys of the principles page and the 26 `intro.*` keys of the Intro screen included): the app's text. */
+const SHARED_SHA256 = 'd38eb9db16c45976ef48948ee21ee0650e8fdf6f133683d4915575269cf072d1';
+const SHARED_COUNT = 290;
 const CONTACT = 'support.couple.battle' + '@gmail.com';
 /** The app's legal text with its three differences applied, the same ones as in fr / en / es: the support address, "sito" for "app", "browser" for "iPhone". */
 const LEGAL_BODY =
@@ -84,7 +84,7 @@ describe('strings.it.ts: shape', () => {
 });
 
 describe('strings.it.ts: the iPhone app\'s text, copied', () => {
-  it('every value but `legal.body` is the app\'s (one hash over the 283 shared entries)', () => {
+  it('every value but `legal.body` is the app\'s (one hash over the 290 shared entries)', () => {
     const entries = Object.entries(dict).filter(([key]) => key !== 'common.step' && key !== 'legal.body').sort(([a], [b]) => (a < b ? -1 : 1));
     expect(entries).toHaveLength(SHARED_COUNT);
     expect(createHash('sha256').update(JSON.stringify(entries)).digest('hex')).toBe(SHARED_SHA256);

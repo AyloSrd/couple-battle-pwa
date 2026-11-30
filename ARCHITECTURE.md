@@ -762,7 +762,7 @@ useEffect(() => {
 }, []);
 ```
 
-**Scripted animations** (`views/Intro`): the storyboard is pure data in `domain/` (tracks of keys, a pose function, no React or CSS); the component plays it with `element.animate` in one effect (the browser's animation clock is the external system), plays it once and holds on the last step, and cancels every animation on cleanup (the effect also exposes `seek`, which the step arrows use). Reduce Motion, or no `animate` support, shows the poster pose and the steps as a list.
+**Scripted animations** (`views/Intro`): the storyboard is pure data in `domain/` (tracks of keys, a pose function, no React or CSS), one file per mode (the key-writing helpers they share live in `keys.ts`), and each mode has one scene component that draws it (`Stage` picks it by mode); the component plays it with `element.animate` in one effect (the browser's animation clock is the external system), plays it once and holds on the last step, and cancels every animation on cleanup (the effect also exposes `seek`, which the step arrows use). Reduce Motion, or no `animate` support, shows the poster pose and the steps as a list.
 
 ### No anonymous functions for **event handlers** in JSX
 

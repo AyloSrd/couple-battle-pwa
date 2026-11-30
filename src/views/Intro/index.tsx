@@ -4,6 +4,7 @@ import { useT } from '@/shared/i18n';
 import { useDraft } from '@/shared/session';
 import { Mode, type TMode } from '@/shared/game';
 import { Screen, TopBar, PixelButton } from '@/shared/Chrome';
+import { dilemma } from './domain/dilemma';
 import { flash } from './domain/flash';
 import type { TScript } from './domain/script';
 import { Stage } from './components/Stage';
@@ -11,7 +12,8 @@ import './view.css';
 
 /** The storyboard that explains a mode, or null when the mode has none yet (the route skips the screen). */
 export function scriptFor(mode: TMode): TScript | null {
-  return mode === Mode.Flash ? flash : null;
+  if (mode === Mode.Flash) return flash;
+  return mode === Mode.Dilemma ? dilemma : null;
 }
 
 export const IntroView: FC = () => {
