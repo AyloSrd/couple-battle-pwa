@@ -6,9 +6,9 @@ import { Track } from './Track';
 type TCaptionsProps = { script: TScript; moving: boolean; onPrev: () => void; onNext: () => void };
 
 /**
- * The step texts. Moving: `‹ caption ›`, five layers stacked in one cell (the cell is as tall as
+ * The step texts. Moving: `‹ caption ›`, one layer per step stacked in one cell (the cell is as tall as
  * the longest, so the picture never jumps) and the animation shows one at a time; the arrows jump
- * between steps. Still: all five, as an ordered list.
+ * between steps. Still: all of them, as an ordered list.
  */
 export const Captions: FC<TCaptionsProps> = ({ script, moving, onPrev, onNext }) => {
   const t = useT();

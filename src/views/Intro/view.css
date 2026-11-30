@@ -12,9 +12,11 @@
   margin-top: auto;
 }
 
-/* ---------- captions: five layers in one cell (stable height), or the steps as a list ---------- */
+/* ---------- captions: one layer per step in one cell (stable height), or the steps as a list ---------- */
 .cb-intro-captions {
   min-width: 0;
+  /* air between the tallest caption and the picture */
+  margin-bottom: var(--cb-s3);
 }
 /* ‹ caption ›: the layers share one cell (stable height), the arrows sit centred beside it */
 .cb-intro-captions--moving {
@@ -76,7 +78,7 @@
   position: relative;
   width: 100%;
   /* short screens: the picture shrinks (same ratio, centred) so the button stays above the fold */
-  max-width: max(240px, calc((100dvh - 376px) * 366 / 420));
+  max-width: max(240px, calc((100dvh - 388px) * 366 / 420));
   margin-inline: auto;
   aspect-ratio: 366 / 420;
   container-type: inline-size;
@@ -129,7 +131,8 @@
   left: calc(var(--u) * 234);
 }
 
-.cb-intro-side {
+.cb-intro-side,
+.cb-intro-couple {
   top: calc(var(--u) * 22);
   padding: calc(var(--u) * 4) calc(var(--u) * 12);
   border: calc(var(--u) * 2) solid var(--cb-violet-950);
@@ -206,7 +209,8 @@
 
 /* white speech bubbles: the hush and the spoken guesses */
 .cb-intro-hush,
-.cb-intro-guess {
+.cb-intro-guess,
+.cb-intro-point {
   box-sizing: border-box;
   padding: calc(var(--u) * 5) calc(var(--u) * 10);
   border: calc(var(--u) * 2) solid var(--cb-violet-950);
@@ -287,7 +291,8 @@
 }
 
 /* point pills */
-.cb-intro-points {
+.cb-intro-points,
+.cb-intro-verdict {
   left: calc(var(--u) * 122);
   padding: calc(var(--u) * 5) calc(var(--u) * 11);
   border: calc(var(--u) * 2) solid var(--cb-violet-950);
@@ -315,6 +320,104 @@
 }
 .cb-intro-crown--b {
   left: calc(var(--u) * 286);
+}
+
+/* ---------- Dilemma scene ---------- */
+/* the active couple's highlight: a dashed lilac panel behind one row */
+.cb-intro-panel {
+  left: calc(var(--u) * 14);
+  width: calc(var(--u) * 332);
+  height: calc(var(--u) * 140);
+  box-sizing: border-box;
+  border: calc(var(--u) * 2) dashed #7a4fe0;
+  border-radius: calc(var(--u) * 18);
+  background: #e9deff;
+}
+.cb-intro-panel--1 {
+  top: calc(var(--u) * 90);
+}
+.cb-intro-panel--2 {
+  top: calc(var(--u) * 246);
+}
+/* "Couple n": the side pill's look, centred above its row (not a track, so the centring transform is free) */
+.cb-intro-couple {
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: calc(var(--u) * 12);
+}
+.cb-intro-couple--1 {
+  top: calc(var(--u) * 98);
+}
+.cb-intro-couple--2 {
+  top: calc(var(--u) * 254);
+}
+.cb-intro-card--dilemma {
+  left: calc(var(--u) * 92);
+  top: calc(var(--u) * 16);
+  width: calc(var(--u) * 236);
+}
+/* the 3-2-1 numerals, one at a time in the middle */
+.cb-intro-count {
+  left: calc(var(--u) * 151);
+  /* midway between the two couple labels */
+  top: calc(var(--u) * 152);
+  width: calc(var(--u) * 64);
+  height: calc(var(--u) * 64);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--u) * 18);
+  background: var(--cb-violet-950);
+  color: var(--cb-gold-hi);
+  font: 800 calc(var(--u) * 38) / 1 var(--cb-font-display);
+}
+.cb-intro-point {
+  white-space: nowrap;
+}
+.cb-intro-point--scarlett {
+  left: calc(var(--u) * 30);
+  top: calc(var(--u) * 98);
+}
+.cb-intro-point--dave {
+  left: calc(var(--u) * 242);
+  top: calc(var(--u) * 98);
+}
+.cb-intro-point--hazel {
+  left: calc(var(--u) * 36);
+  top: calc(var(--u) * 254);
+}
+.cb-intro-point--pip {
+  left: calc(var(--u) * 238);
+  top: calc(var(--u) * 254);
+}
+/* verdicts: a full-width row centres the pill, so the pill's own scale is free */
+.cb-intro-verdict-row {
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+}
+.cb-intro-verdict-row--1 {
+  top: calc(var(--u) * 196);
+}
+.cb-intro-verdict-row--2 {
+  top: calc(var(--u) * 352);
+}
+.cb-intro-verdict {
+  font-size: calc(var(--u) * 15);
+}
+.cb-intro-verdict--1 {
+  background: #7ee8b8;
+}
+.cb-intro-verdict--2 {
+  background: #ffa3c8;
+}
+.cb-intro-crown--scarlett {
+  left: calc(var(--u) * 62);
+  top: calc(var(--u) * 94);
+}
+.cb-intro-crown--dave {
+  left: calc(var(--u) * 270);
+  top: calc(var(--u) * 94);
 }
 
 /* short phones (375 x 667): a smaller title and captions, the rest is the picture's shrink */

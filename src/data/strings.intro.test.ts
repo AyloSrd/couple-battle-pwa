@@ -5,8 +5,8 @@ import { es } from './strings.es';
 import { it as italian } from './strings.it';
 
 /**
- * "Intro" screen (Flash storyboard): the title, the five steps, the picture's alt text, the two questions, the guesses, the answers,
- * the vote chips and the card label (19 keys). The 19 texts are pinned verbatim in four languages, then the wording and hygiene
+ * "Intro" screen (Flash and Dilemma storyboards): the titles, the steps, the pictures' alt texts, the questions, the Flash guesses and answers,
+ * the vote chips and the card label (26 keys). The 26 texts are pinned verbatim in four languages, then the wording and hygiene
  * rules run over EVERY `intro.*` string.
  */
 
@@ -14,6 +14,13 @@ const dicts = { fr, en, es, it: italian } as unknown as Record<'fr' | 'en' | 'es
 const codes = ['fr', 'en', 'es', 'it'] as const;
 
 const NEW_KEYS = [
+  'intro.dilemma.alt',
+  'intro.dilemma.q',
+  'intro.dilemma.step1',
+  'intro.dilemma.step2',
+  'intro.dilemma.step3',
+  'intro.dilemma.step4',
+  'intro.dilemma.title',
   'intro.flash.alt',
   'intro.flash.answer1',
   'intro.flash.answer2',
@@ -37,6 +44,13 @@ const NEW_KEYS = [
 
 const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number], string>> = {
   fr: {
+    'intro.dilemma.alt': "Animation : une question sur le couple s'affiche pour tout le monde. Après 3, 2, 1, chacun pointe quelqu'un en même temps. Couple 1 : Scarlett et Dave pointent tous les deux Dave, match, plus 1. Couple 2 : Hazel pointe Pip et Pip pointe Hazel, raté.",
+    'intro.dilemma.q': 'Qui de vous deux finit toujours le chocolat ?',
+    'intro.dilemma.step1': 'Une question sur vous deux, pour tout le monde.',
+    'intro.dilemma.step2': '3, 2, 1… chacun pointe soi-même ou son duo, en même temps.',
+    'intro.dilemma.step3': 'Un couple à la fois. Même personne pointée = 1 point.',
+    'intro.dilemma.step4': 'Question suivante. Le duo le plus synchro gagne 👑',
+    'intro.dilemma.title': 'Comment on joue en Dilemme ?',
     'intro.flash.alt': 'Animation : deux couples se séparent, une personne de chaque côté. Côté A, Scarlett puis Hazel lisent la question sur le téléphone et répondent en secret. Le téléphone passe côté B : Dave devine la réponse de Scarlett, exact, plus 2. Pip devine celle de Hazel, presque, plus 1.',
     'intro.flash.answer1': 'Des amandes',
     'intro.flash.answer2': 'Du chocolat noir',
@@ -58,6 +72,13 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.vote.miss': 'Raté 0',
   },
   en: {
+    'intro.dilemma.alt': 'Animation: a question about the couple appears for everyone. After 3, 2, 1, everyone points at someone at the same time. Couple 1: Scarlett and Dave both point at Dave, match, plus 1. Couple 2: Hazel points at Pip and Pip points at Hazel, missed.',
+    'intro.dilemma.q': 'Which of you two always finishes the chocolate?',
+    'intro.dilemma.step1': 'A question about the two of you, for everyone.',
+    'intro.dilemma.step2': '3, 2, 1… everyone points at themselves or their partner, at the same time.',
+    'intro.dilemma.step3': 'One couple at a time. Same person pointed at = 1 point.',
+    'intro.dilemma.step4': 'Next question! The most in-sync duo wins 👑',
+    'intro.dilemma.title': 'How do you play Dilemma?',
     'intro.flash.alt': "Animation: two couples split up, one person on each side. On side A, Scarlett then Hazel read the question on the phone and answer in secret. The phone goes to side B: Dave guesses Scarlett's answer, exact, plus 2. Pip guesses Hazel's, close, plus 1.",
     'intro.flash.answer1': 'Almonds',
     'intro.flash.answer2': 'Dark chocolate',
@@ -79,6 +100,13 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.vote.miss': 'Missed 0',
   },
   es: {
+    'intro.dilemma.alt': 'Animación: aparece una pregunta sobre la pareja para todo el mundo. Tras 3, 2, 1, cada uno señala a alguien a la vez. Pareja 1: Scarlett y Dave señalan los dos a Dave, match, más 1. Pareja 2: Hazel señala a Pip y Pip señala a Hazel, fallo.',
+    'intro.dilemma.q': '¿Quién de los dos se acaba siempre el chocolate?',
+    'intro.dilemma.step1': 'Una pregunta sobre los dos, para todo el mundo.',
+    'intro.dilemma.step2': '3, 2, 1… cada uno se señala a sí mismo o a su pareja, a la vez.',
+    'intro.dilemma.step3': 'Una pareja cada vez. Misma persona señalada = 1 punto.',
+    'intro.dilemma.step4': '¡Siguiente pregunta! Gana el dúo más sincronizado 👑',
+    'intro.dilemma.title': '¿Cómo se juega a Dilema?',
     'intro.flash.alt': 'Animación: dos parejas se separan, una persona a cada lado. En el lado A, Scarlett y luego Hazel leen la pregunta en el teléfono y responden en secreto. El teléfono pasa al lado B: Dave adivina la respuesta de Scarlett, exacto, más 2. Pip adivina la de Hazel, casi, más 1.',
     'intro.flash.answer1': 'Almendras',
     'intro.flash.answer2': 'Chocolate negro',
@@ -100,6 +128,13 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.vote.miss': 'Fallo 0',
   },
   it: {
+    'intro.dilemma.alt': 'Animazione: una domanda sulla coppia appare per tutti. Dopo 3, 2, 1, ognuno indica qualcuno nello stesso momento. Coppia 1: Scarlett e Dave indicano tutti e due Dave, match, più 1. Coppia 2: Hazel indica Pip e Pip indica Hazel, mancato.',
+    'intro.dilemma.q': 'Chi di voi due finisce sempre il cioccolato?',
+    'intro.dilemma.step1': 'Una domanda su voi due, per tutti.',
+    'intro.dilemma.step2': '3, 2, 1… ognuno indica se stesso o il partner, nello stesso momento.',
+    'intro.dilemma.step3': 'Una coppia alla volta. Stessa persona indicata = 1 punto.',
+    'intro.dilemma.step4': 'Prossima domanda! Vince il duo più in sintonia 👑',
+    'intro.dilemma.title': 'Come si gioca a Dilemma?',
     'intro.flash.alt': 'Animazione: due coppie si dividono, una persona per lato. Sul lato A, Scarlett e poi Hazel leggono la domanda sul telefono e rispondono in segreto. Il telefono passa al lato B: Dave indovina la risposta di Scarlett, esatto, più 2. Pip indovina quella di Hazel, quasi, più 1.',
     'intro.flash.answer1': 'Mandorle',
     'intro.flash.answer2': 'Cioccolato fondente',
@@ -134,12 +169,12 @@ const FORBIDDEN: Record<string, string[]> = {
   otherGames: ['undercover', 'monopoly', 'taboo', 'tabou', 'pictionary', 'scrabble', 'cluedo', 'cranium', 'trivial pursuit', "time's up", 'cards against humanity'],
 };
 
-describe('intro strings: the 19 keys', () => {
+describe('intro strings: the 26 keys', () => {
   it.each(codes)('%s: exact text', (code) => {
     for (const key of NEW_KEYS) expect(dicts[code][key], `${code} ${key}`).toBe(EXPECTED[code][key]);
   });
 
-  it('the same 19 keys exist in all four dictionaries, and no other intro.* key', () => {
+  it('the same 26 keys exist in all four dictionaries, and no other intro.* key', () => {
     for (const code of codes) {
       const present = NEW_KEYS.filter((key) => key in dicts[code]);
       expect(present, code).toEqual([...NEW_KEYS]);
