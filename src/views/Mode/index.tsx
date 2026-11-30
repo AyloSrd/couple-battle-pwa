@@ -33,7 +33,7 @@ export const ModeView: FC = () => {
   const handlePick = (mode: TMode) => {
     sound.play('sfx.select');
     draftStore.set({ mode });
-    navigate({ to: '/difficulty' });
+    navigate({ to: '/intro' });
   };
 
   return (
