@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { GOLDEN_CASES } from '@/test/goldenTrace';
 import { playScripted } from '@/test/scriptedGames';
-import { gameAt } from '@/test/gameStates';
-import { boardBlockLength, countdownTicks, countedValue, previousScores } from './beats';
-import { isAt, type TGameAt } from './machine';
+import { boardBlockLength, countedValue, previousScores } from './beats';
+import { isAt } from './machine';
 
 describe('previousScores — the scoreboard tally starts from the previous board', () => {
   it('on every board of every scripted game: the totals the previous board showed (zeros on the first)', () => {
@@ -32,24 +31,6 @@ describe('previousScores — the scoreboard tally starts from the previous board
     expect(previousScores({ roster, scores: { t1: 6 }, history: [entry] }, 1)).toBeNull();
     expect(previousScores({ roster, scores: { t1: 2 }, history: [entry] }, 3)).toBeNull();
     expect(previousScores({ roster, scores: { t1: 2 }, history: [entry, { ...entry, points: 0 }] }, 1)).toEqual({ t1: 2 });
-  });
-});
-
-describe('countdownTicks — GF6: the full 3-2-1 opens a Dilemma block, 2-1 after', () => {
-  const ask = (q: number, mode: 'ultime' | 'dilemma' = 'ultime', count = 6): TGameAt<'ask'> => {
-    const base = gameAt('ask');
-    const deck = Array.from({ length: count }, (_, i) => ({ id: i + 1, type: 'who_of_two' as const }));
-    return { ctx: { ...base.ctx, mode, deck, seg: mode === 'dilemma' ? 0 : 2 }, step: { kind: 'ask', q } };
-  };
-
-  it('Ultime: 3 on the first question, 2 on the others', () => {
-    expect(countdownTicks(ask(0))).toBe(3);
-    expect([1, 2, 3, 4].map((q) => countdownTicks(ask(q)))).toEqual([2, 2, 2, 2]);
-  });
-
-  it('standalone Dilemma: 3 again on the first question after the halfway board', () => {
-    expect([0, 1, 2, 3, 4, 5].map((q) => countdownTicks(ask(q, 'dilemma', 6)))).toEqual([3, 2, 2, 3, 2, 2]);
-    expect([0].map((q) => countdownTicks(ask(q, 'dilemma', 1)))).toEqual([3]);
   });
 });
 

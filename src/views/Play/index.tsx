@@ -9,7 +9,6 @@ import { Screen, PixelButton } from '@/shared/Chrome';
 import { newGame, type TGame } from '@/shared/game';
 import { useQuestionsApi, type TQuestion } from '@/shared/questions';
 import { useGame, type TDispatch } from './application/game';
-import { countdownTicks } from './domain/beats';
 import { isAt, cardOf, RAPID_KINDS } from './domain/machine';
 import { DilemmaQuestion } from './components/DilemmaQuestion';
 import { Countdown } from './components/Countdown';
@@ -121,7 +120,7 @@ export const PlayView: FC = () => {
   if (!game) return null;
   // The countdown owns the whole screen; the rapid-fire one says "answer" (nobody points there).
   if (countdownSeq === game.ctx.seq && isAt(game, 'ask')) {
-    return <Countdown ticks={countdownTicks(game)} onDone={handleCountdownDone} />;
+    return <Countdown onDone={handleCountdownDone} />;
   }
   if (countdownSeq === game.ctx.seq && isAt(game, 'rapidAsk')) {
     return <Countdown ticks={2} go="answer" onDone={handleCountdownDone} />;

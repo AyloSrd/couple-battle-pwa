@@ -1,17 +1,7 @@
 import { FLASH_SET, segmentOf, type TGameCtx } from '@/shared/game';
 import type { TGameAt } from './machine';
 
-// Pure helpers for the UI beats (countdown length, scoreboard tally): they read, never rule.
-
-/** GF6: the full 3-2-1 opens a Dilemma block — a segment's first question, and the first one
- *  after the halfway board (play resumed after a break); the questions in between get 2-1. */
-export function countdownTicks(game: TGameAt<'ask'>): 3 | 2 {
-  const segment = segmentOf(game.ctx);
-  const { q } = game.step;
-  if (q === 0 || segment?.kind !== 'dilemma') return 3;
-  const half = Math.floor(segment.count / 2);
-  return segment.halfway && half > 0 && q === half ? 3 : 2;
-}
+// Pure helpers for the UI beats (scoreboard tally): they read, never rule.
 
 /** How many scored entries (one per couple per question) the block before this board added. */
 export function boardBlockLength(game: TGameAt<'scoreboard'>): number {
