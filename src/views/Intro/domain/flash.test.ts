@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { en } from '@/data/strings.en';
 import { es } from '@/data/strings.es';
@@ -329,5 +332,23 @@ describe('flash script: the story', () => {
     const y = pose('phone', 12.25).y;
     expect(y).toBeGreaterThanOrEqual(86);
     expect(y).toBeLessThan(86 + (238 - 86) / 4);
+  });
+});
+
+/**
+ * `script.ts` and `flash.ts` are shared byte for byte with the native app, which plays the same storyboard.
+ * A change to either file must be made in both repositories, and both pins below updated together.
+ */
+const SCRIPT_SHA256 = 'fac652254103f225afe93123e067d237871f51676216935b0a0bf78f427dea15';
+const FLASH_SHA256 = 'a80bdc25b6203c858c917898f9d7f57a2c1a073bd4e4388f21f416b935726fa1';
+const sha256 = (file: string) => createHash('sha256').update(readFileSync(path.join(__dirname, file))).digest('hex');
+
+describe('storyboard files shared with the native app', () => {
+  it('script.ts is unchanged', () => {
+    expect(sha256('script.ts')).toBe(SCRIPT_SHA256);
+  });
+
+  it('flash.ts is unchanged', () => {
+    expect(sha256('flash.ts')).toBe(FLASH_SHA256);
   });
 });
