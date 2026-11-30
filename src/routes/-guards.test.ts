@@ -25,6 +25,13 @@ describe('route guards (beforeLoad → redirect)', () => {
     expect(await land('/difficulty', createTestApp({ draft: { roster, mode: 'flash' } }))).toBe('/difficulty');
   });
 
+  it('/intro needs a roster and a mode with a script; a mode without one goes on to /difficulty', async () => {
+    expect(await land('/intro')).toBe('/setup');
+    expect(await land('/intro', createTestApp({ draft: { roster } }))).toBe('/setup');
+    expect(await land('/intro', createTestApp({ draft: { roster, mode: 'flash' } }))).toBe('/intro');
+    expect(await land('/intro', createTestApp({ draft: { roster, mode: 'dilemma' } }))).toBe('/difficulty');
+  });
+
   it('/play needs a game in the store — a finished one counts (Final screen, Rematch)', async () => {
     expect(await land('/play')).toBe('/');
     const running = createTestApp();

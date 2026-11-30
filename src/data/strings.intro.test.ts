@@ -1,0 +1,202 @@
+import { describe, expect, it } from 'vitest';
+import { fr } from './strings.fr';
+import { en } from './strings.en';
+import { es } from './strings.es';
+import { it as italian } from './strings.it';
+
+/**
+ * "Intro" screen (Flash storyboard): the title, the five steps, the picture's alt text, the two questions, the guesses, the answers,
+ * the vote chips and the card label (19 keys). The 19 texts are pinned verbatim in four languages, then the wording and hygiene
+ * rules run over EVERY `intro.*` string.
+ */
+
+const dicts = { fr, en, es, it: italian } as unknown as Record<'fr' | 'en' | 'es' | 'it', Record<string, string>>;
+const codes = ['fr', 'en', 'es', 'it'] as const;
+
+const NEW_KEYS = [
+  'intro.flash.alt',
+  'intro.flash.answer1',
+  'intro.flash.answer2',
+  'intro.flash.guess1',
+  'intro.flash.guess2',
+  'intro.flash.q1',
+  'intro.flash.q2',
+  'intro.flash.step1',
+  'intro.flash.step2',
+  'intro.flash.step3',
+  'intro.flash.step4',
+  'intro.flash.step5',
+  'intro.flash.title',
+  'intro.question',
+  'intro.step.next',
+  'intro.step.prev',
+  'intro.vote.close',
+  'intro.vote.exact',
+  'intro.vote.miss',
+] as const;
+
+const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number], string>> = {
+  fr: {
+    'intro.flash.alt': 'Animation : deux couples se séparent, une personne de chaque côté. Côté A, Scarlett puis Hazel lisent la question sur le téléphone et répondent en secret. Le téléphone passe côté B : Dave devine la réponse de Scarlett, exact, plus 2. Pip devine celle de Hazel, presque, plus 1.',
+    'intro.flash.answer1': 'Des amandes',
+    'intro.flash.answer2': 'Du chocolat noir',
+    'intro.flash.guess1': '« Des amandes ! »',
+    'intro.flash.guess2': '« Du chocolat ? »',
+    'intro.flash.q1': 'Ton snack préféré ?',
+    'intro.flash.q2': 'Plage ou montagne ?',
+    'intro.flash.step1': 'Chaque couple se sépare, un de chaque côté.',
+    'intro.flash.step2': 'Côté A : chacun lit la question et répond en secret, à tour de rôle.',
+    'intro.flash.step3': "Le téléphone passe de l'autre côté.",
+    'intro.flash.step4': 'Côté B : chacun devine la réponse de son duo. Tout le monde juge !',
+    'intro.flash.step5': 'Manche 2 : on échange les rôles. Le duo le plus synchro gagne 👑',
+    'intro.flash.title': 'Comment on joue en Flash ?',
+    'intro.question': 'Question {n}',
+    'intro.step.next': 'Étape suivante',
+    'intro.step.prev': 'Étape précédente',
+    'intro.vote.close': 'Presque +1',
+    'intro.vote.exact': 'Exact +2',
+    'intro.vote.miss': 'Raté 0',
+  },
+  en: {
+    'intro.flash.alt': "Animation: two couples split up, one person on each side. On side A, Scarlett then Hazel read the question on the phone and answer in secret. The phone goes to side B: Dave guesses Scarlett's answer, exact, plus 2. Pip guesses Hazel's, close, plus 1.",
+    'intro.flash.answer1': 'Almonds',
+    'intro.flash.answer2': 'Dark chocolate',
+    'intro.flash.guess1': '“Almonds!”',
+    'intro.flash.guess2': '“Chocolate?”',
+    'intro.flash.q1': 'Your favourite snack?',
+    'intro.flash.q2': 'Beach or mountains?',
+    'intro.flash.step1': 'Each couple splits up: one on each side.',
+    'intro.flash.step2': 'Side A: each one reads the question and answers in secret, one at a time.',
+    'intro.flash.step3': 'The phone goes to the other side.',
+    'intro.flash.step4': "Side B: each one guesses their partner's answer. Everybody judges!",
+    'intro.flash.step5': 'Round 2: swap roles. The most in-sync duo wins 👑',
+    'intro.flash.title': 'How do you play Flash?',
+    'intro.question': 'Question {n}',
+    'intro.step.next': 'Next step',
+    'intro.step.prev': 'Previous step',
+    'intro.vote.close': 'Close +1',
+    'intro.vote.exact': 'Exact +2',
+    'intro.vote.miss': 'Missed 0',
+  },
+  es: {
+    'intro.flash.alt': 'Animación: dos parejas se separan, una persona a cada lado. En el lado A, Scarlett y luego Hazel leen la pregunta en el teléfono y responden en secreto. El teléfono pasa al lado B: Dave adivina la respuesta de Scarlett, exacto, más 2. Pip adivina la de Hazel, casi, más 1.',
+    'intro.flash.answer1': 'Almendras',
+    'intro.flash.answer2': 'Chocolate negro',
+    'intro.flash.guess1': '«¡Almendras!»',
+    'intro.flash.guess2': '«¿Chocolate?»',
+    'intro.flash.q1': '¿Tu snack favorito?',
+    'intro.flash.q2': '¿Playa o montaña?',
+    'intro.flash.step1': 'Cada pareja se separa: uno a cada lado.',
+    'intro.flash.step2': 'Lado A: cada uno lee la pregunta y responde en secreto, por turnos.',
+    'intro.flash.step3': 'El teléfono pasa al otro lado.',
+    'intro.flash.step4': 'Lado B: cada uno adivina la respuesta de su pareja. ¡Todos juzgan!',
+    'intro.flash.step5': 'Ronda 2: se cambian los papeles. Gana el dúo más sincronizado 👑',
+    'intro.flash.title': '¿Cómo se juega a Flash?',
+    'intro.question': 'Pregunta {n}',
+    'intro.step.next': 'Paso siguiente',
+    'intro.step.prev': 'Paso anterior',
+    'intro.vote.close': 'Casi +1',
+    'intro.vote.exact': 'Exacto +2',
+    'intro.vote.miss': 'Fallo 0',
+  },
+  it: {
+    'intro.flash.alt': 'Animazione: due coppie si dividono, una persona per lato. Sul lato A, Scarlett e poi Hazel leggono la domanda sul telefono e rispondono in segreto. Il telefono passa al lato B: Dave indovina la risposta di Scarlett, esatto, più 2. Pip indovina quella di Hazel, quasi, più 1.',
+    'intro.flash.answer1': 'Mandorle',
+    'intro.flash.answer2': 'Cioccolato fondente',
+    'intro.flash.guess1': '«Mandorle!»',
+    'intro.flash.guess2': '«Cioccolato?»',
+    'intro.flash.q1': 'Il tuo snack preferito?',
+    'intro.flash.q2': 'Mare o montagna?',
+    'intro.flash.step1': 'Ogni coppia si divide: uno per lato.',
+    'intro.flash.step2': 'Lato A: ognuno legge la domanda e risponde in segreto, a turno.',
+    'intro.flash.step3': "Il telefono passa dall'altro lato.",
+    'intro.flash.step4': 'Lato B: ognuno indovina la risposta del partner. Tutti giudicano!',
+    'intro.flash.step5': 'Round 2: ci si scambia i ruoli. Vince il duo più in sintonia 👑',
+    'intro.flash.title': 'Come si gioca a Flash?',
+    'intro.question': 'Domanda {n}',
+    'intro.step.next': 'Passo successivo',
+    'intro.step.prev': 'Passo precedente',
+    'intro.vote.close': 'Quasi +1',
+    'intro.vote.exact': 'Esatto +2',
+    'intro.vote.miss': 'Mancato 0',
+  },
+};
+
+const introEntries = (code: (typeof codes)[number]) => Object.entries(dicts[code]).filter(([key]) => key.startsWith('intro.'));
+
+/** Whole word, any letter (accents included) counts as part of a word. */
+const word = (w: string) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'iu');
+
+const FORBIDDEN: Record<string, string[]> = {
+  gender: ['garçons', 'filles', 'boys', 'girls', 'chicos', 'chicas', 'ragazzi', 'ragazze'],
+  half: ['moitié', 'half', 'mitad', 'metà'],
+  versus: ['contre', 'against', 'versus', 'contra', 'contro'],
+  otherGames: ['undercover', 'monopoly', 'taboo', 'tabou', 'pictionary', 'scrabble', 'cluedo', 'cranium', 'trivial pursuit', "time's up", 'cards against humanity'],
+};
+
+describe('intro strings: the 19 keys', () => {
+  it.each(codes)('%s: exact text', (code) => {
+    for (const key of NEW_KEYS) expect(dicts[code][key], `${code} ${key}`).toBe(EXPECTED[code][key]);
+  });
+
+  it('the same 19 keys exist in all four dictionaries, and no other intro.* key', () => {
+    for (const code of codes) {
+      const present = NEW_KEYS.filter((key) => key in dicts[code]);
+      expect(present, code).toEqual([...NEW_KEYS]);
+      expect(introEntries(code).map(([key]) => key).sort(), code).toEqual([...NEW_KEYS].sort());
+    }
+  });
+
+  it.each(codes)('%s: intro.question has exactly one {n}, and no other intro.* string has a placeholder', (code) => {
+    expect(dicts[code]['intro.question']!.match(/\{n\}/g)).toHaveLength(1);
+    for (const [key, value] of introEntries(code)) {
+      const slots = value.match(/\{[^}]*\}/g) ?? [];
+      expect(slots, `${code} ${key}`).toEqual(key === 'intro.question' ? ['{n}'] : []);
+    }
+  });
+});
+
+describe('intro strings: wording rules (whole words, every intro.* string)', () => {
+  it('the matcher is whole-word and accent-aware', () => {
+    expect(word('contre').test('Un jeu contre le temps')).toBe(true);
+    expect(word('contro').test('il contrario')).toBe(false);
+    expect(word('metà').test('la metà')).toBe(true);
+    expect(word('uno').test('Qualcuno')).toBe(false);
+    expect(word('moitié').test('La moitié.')).toBe(true);
+    expect(word('half').test('Chalfont')).toBe(false);
+  });
+
+  for (const [rule, list] of Object.entries(FORBIDDEN)) {
+    it.each(codes)(`${rule}: no forbidden word in %s`, (code) => {
+      const hits: string[] = [];
+      for (const [key, value] of introEntries(code)) {
+        for (const w of list) if (word(w).test(value)) hits.push(`${key}: ${w}`);
+      }
+      expect(hits).toEqual([]);
+    });
+  }
+});
+
+describe('intro strings: hygiene (every intro.* string)', () => {
+  /** A character class from code point ranges: the source holds no control or invisible character itself. */
+  const charClass = (ranges: [number, number][]) => new RegExp('[' + ranges.map(([from, to]) => String.fromCodePoint(from) + '-' + String.fromCodePoint(to)).join('') + ']', 'u');
+  const CONTROL = charClass([[0x0000, 0x001f], [0x007f, 0x009f]]);
+  const INVISIBLE = charClass([[0x200b, 0x200f], [0x202a, 0x202e], [0x2060, 0x2069], [0xfeff, 0xfeff], [0x00ad, 0x00ad]]);
+
+  it.each(codes)('%s: no URL, no "@", no control / zero-width / bidi character, no stray spaces', (code) => {
+    for (const [key, value] of introEntries(code)) {
+      expect(value, `${code} ${key}`).not.toMatch(/http/i);
+      expect(value, `${code} ${key}`).not.toContain('@');
+      expect(value, `${code} ${key}`).not.toMatch(CONTROL);
+      expect(value, `${code} ${key}`).not.toMatch(INVISIBLE);
+      expect(value, `${code} ${key}`).toBe(value.trim());
+      expect(value, `${code} ${key}`).not.toMatch(/ {2}/);
+    }
+  });
+
+  it('fr: plain spaces before "?", "!" and ":" (no no-break space)', () => {
+    for (const [key, value] of introEntries('fr')) {
+      expect(value, key).not.toMatch(new RegExp('[' + [0x00a0, 0x202f, 0x2009].map((code) => String.fromCodePoint(code)).join('') + ']', 'u'));
+    }
+  });
+});

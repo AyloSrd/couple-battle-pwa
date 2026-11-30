@@ -1,0 +1,333 @@
+/* Intro — the animated explanation of a mode. The picture is drawn in a 366 x 420 design box and
+   scales with the column: --u is one design unit, every size and CSS-placed offset is a multiple of
+   it. Moving things (avatars, phone) are placed by the script, in percent of the box. */
+
+.cb-v-intro {
+  gap: var(--cb-s4);
+}
+.cb-v-intro .cb-title {
+  text-align: center;
+}
+.cb-v-intro .cb-intro-next {
+  margin-top: auto;
+}
+
+/* ---------- captions: five layers in one cell (stable height), or the steps as a list ---------- */
+.cb-intro-captions {
+  min-width: 0;
+}
+/* ‹ caption ›: the layers share one cell (stable height), the arrows sit centred beside it */
+.cb-intro-captions--moving {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--cb-s2);
+}
+.cb-intro-layers {
+  display: grid;
+}
+.cb-intro-step {
+  appearance: none;
+  width: var(--cb-target-min);
+  height: var(--cb-target-min);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: var(--cb-outline-w) solid var(--cb-outline);
+  border-radius: 50%;
+  background: var(--cb-action-grad);
+  color: var(--cb-action-text);
+  box-shadow: 0 3px 0 var(--cb-outline);
+  font: 800 28px / 1 var(--cb-font-ui);
+  cursor: pointer;
+  transition: transform var(--cb-t-tap) var(--cb-ease-out);
+}
+.cb-intro-step:active {
+  transform: translateY(2px);
+}
+.cb-intro-step:focus-visible {
+  outline: 3px solid var(--cb-focus);
+  outline-offset: 3px;
+}
+.cb-intro-caption {
+  grid-area: 1 / 1;
+  align-self: center;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  font: 800 var(--cb-fs-label) / var(--cb-lh-label) var(--cb-font-display);
+  text-shadow: var(--cb-title-shadow);
+}
+.cb-intro-steps {
+  margin: 0;
+  padding-left: var(--cb-s6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cb-s2);
+  font: 700 var(--cb-fs-body) / var(--cb-lh-body) var(--cb-font-ui);
+  overflow-wrap: anywhere;
+}
+.cb-intro-steps li {
+  text-wrap: balance;
+}
+
+/* ---------- the stage: a cream box, aspect 366 / 420, as wide as the column ---------- */
+.cb-intro-stage {
+  position: relative;
+  width: 100%;
+  /* short screens: the picture shrinks (same ratio, centred) so the button stays above the fold */
+  max-width: max(240px, calc((100dvh - 376px) * 366 / 420));
+  margin-inline: auto;
+  aspect-ratio: 366 / 420;
+  container-type: inline-size;
+  overflow: hidden;
+  background: var(--cb-cream);
+  border-radius: var(--cb-r-lg);
+  box-shadow: 0 0 0 var(--cb-outline-w) var(--cb-outline), var(--cb-e2);
+  color: var(--cb-violet-950);
+}
+.cb-intro-play {
+  --u: calc(100cqw / 366);
+  position: absolute;
+  inset: 0;
+}
+.cb-intro-play > * {
+  position: absolute;
+}
+
+/* avatars: a circle and a name pill; left/top come from the script */
+.cb-intro-who {
+  width: calc(var(--u) * 64);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+}
+.cb-v-intro .cb-intro-who .cb-player-avatar {
+  width: calc(var(--u) * 64);
+  height: calc(var(--u) * 64);
+  border-width: calc(var(--u) * 3);
+  background: #fff;
+}
+.cb-intro-who > span:last-child {
+  padding: calc(var(--u) * 1) calc(var(--u) * 8);
+  border-radius: var(--cb-r-pill);
+  background: var(--cb-violet-950);
+  color: #fff;
+  font: 700 calc(var(--u) * 11) / 1.3 var(--cb-font-ui);
+}
+
+.cb-intro-heart {
+  top: calc(var(--u) * 128);
+  font-size: calc(var(--u) * 22);
+  line-height: 1;
+}
+.cb-intro-heart--otters {
+  left: calc(var(--u) * 106);
+}
+.cb-intro-heart--squirrels {
+  left: calc(var(--u) * 234);
+}
+
+.cb-intro-side {
+  top: calc(var(--u) * 22);
+  padding: calc(var(--u) * 4) calc(var(--u) * 12);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: var(--cb-r-pill);
+  background: #7a4fe0;
+  color: #fff;
+  font: 800 calc(var(--u) * 13) / 1.2 var(--cb-font-display);
+  white-space: nowrap;
+}
+.cb-intro-side--a {
+  left: calc(var(--u) * 22);
+}
+.cb-intro-side--b {
+  right: calc(var(--u) * 22);
+}
+.cb-intro-split {
+  left: calc(var(--u) * 181);
+  top: calc(var(--u) * 60);
+  height: calc(var(--u) * 290);
+  border-left: calc(var(--u) * 3) dashed #b9a6ee;
+}
+
+/* the phone: dark body, violet screen, gold label (Q1 / Q2 stacked, one shows) */
+.cb-intro-phone {
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 68);
+  box-sizing: border-box;
+  border: calc(var(--u) * 3) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 10);
+  background: var(--cb-violet-950);
+  box-shadow: 0 calc(var(--u) * 4) 0 rgba(20, 5, 74, 0.35);
+}
+.cb-intro-label {
+  position: absolute;
+  inset: calc(var(--u) * 4);
+  display: grid;
+  place-items: center;
+  border-radius: calc(var(--u) * 6);
+  background: linear-gradient(180deg, var(--cb-violet-500), #3712b8);
+  color: var(--cb-gold-hi);
+  font: 800 calc(var(--u) * 13) / 1 var(--cb-font-display);
+}
+
+/* question cards, one per row (a = Scarlett's, b = Hazel's) */
+.cb-intro-card {
+  left: calc(var(--u) * 152);
+  width: calc(var(--u) * 104);
+  box-sizing: border-box;
+  padding: calc(var(--u) * 7) calc(var(--u) * 9);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 12);
+  background: #3712b8;
+  box-shadow: 0 calc(var(--u) * 3) 0 var(--cb-violet-950);
+  color: #fff;
+  font: 800 calc(var(--u) * 12.5) / 1.2 var(--cb-font-display);
+  text-align: center;
+  overflow-wrap: anywhere;
+  transform-origin: left center;
+}
+.cb-intro-card--a {
+  top: calc(var(--u) * 80);
+}
+.cb-intro-card--b {
+  top: calc(var(--u) * 232);
+}
+.cb-intro-card small {
+  display: block;
+  margin-bottom: calc(var(--u) * 2);
+  color: var(--cb-gold-hi);
+  font: 800 calc(var(--u) * 10) / 1.2 var(--cb-font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* white speech bubbles: the hush and the spoken guesses */
+.cb-intro-hush,
+.cb-intro-guess {
+  box-sizing: border-box;
+  padding: calc(var(--u) * 5) calc(var(--u) * 10);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 14);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 3) 0 var(--cb-violet-950);
+  font: 800 calc(var(--u) * 14) / 1.2 var(--cb-font-display);
+}
+.cb-intro-hush {
+  left: calc(var(--u) * 90);
+}
+.cb-intro-hush--a {
+  top: calc(var(--u) * 54);
+}
+.cb-intro-hush--b {
+  top: calc(var(--u) * 206);
+}
+.cb-intro-guess {
+  max-width: calc(var(--u) * 150);
+  overflow-wrap: anywhere;
+}
+.cb-intro-guess--1 {
+  left: calc(var(--u) * 116);
+  top: calc(var(--u) * 40);
+}
+.cb-intro-guess--2 {
+  left: calc(var(--u) * 122);
+  top: calc(var(--u) * 194);
+}
+
+/* the revealed secret answer: a lilac tag */
+.cb-intro-answer {
+  left: calc(var(--u) * 10);
+  /* starts at 10 and stops at 178, just before the split line at 181: one line unless it is longer */
+  max-width: calc(var(--u) * 168);
+  box-sizing: border-box;
+  padding: calc(var(--u) * 3) calc(var(--u) * 8);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 10);
+  background: #e9deff;
+  font: 800 calc(var(--u) * 12) / 1.2 var(--cb-font-display);
+  overflow-wrap: anywhere;
+}
+.cb-intro-answer--1 {
+  top: calc(var(--u) * 172);
+}
+.cb-intro-answer--2 {
+  top: calc(var(--u) * 324);
+}
+
+/* the three vote chips: mint / gold / rose */
+.cb-intro-votes {
+  left: calc(var(--u) * 10);
+  right: calc(var(--u) * 10);
+  top: calc(var(--u) * 358);
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 6);
+}
+.cb-intro-chip {
+  min-width: 0;
+  padding: calc(var(--u) * 5) calc(var(--u) * 8);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 10);
+  box-shadow: 0 calc(var(--u) * 3) 0 var(--cb-violet-950);
+  font: 800 calc(var(--u) * 12.5) / 1.15 var(--cb-font-display);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cb-intro-chip--exact {
+  background: #7ee8b8;
+}
+.cb-intro-chip--close {
+  background: var(--cb-gold-hi);
+}
+.cb-intro-chip--miss {
+  background: #ffa3c8;
+}
+
+/* point pills */
+.cb-intro-points {
+  left: calc(var(--u) * 122);
+  padding: calc(var(--u) * 5) calc(var(--u) * 11);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: var(--cb-r-pill);
+  box-shadow: 0 calc(var(--u) * 3) 0 var(--cb-violet-950);
+  font: 800 calc(var(--u) * 16) / 1.2 var(--cb-font-display);
+  white-space: nowrap;
+}
+.cb-intro-points--1 {
+  top: calc(var(--u) * 104);
+  background: #7ee8b8;
+}
+.cb-intro-points--2 {
+  top: calc(var(--u) * 258);
+  background: var(--cb-gold-hi);
+}
+
+.cb-intro-crown {
+  top: calc(var(--u) * 50);
+  font-size: calc(var(--u) * 28);
+  line-height: 1;
+}
+.cb-intro-crown--a {
+  left: calc(var(--u) * 52);
+}
+.cb-intro-crown--b {
+  left: calc(var(--u) * 286);
+}
+
+/* short phones (375 x 667): a smaller title and captions, the rest is the picture's shrink */
+@media (max-height: 700px) {
+  .cb-v-intro {
+    gap: var(--cb-s3);
+  }
+  .cb-v-intro .cb-title {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .cb-intro-caption {
+    font-size: var(--cb-fs-body-lg);
+    line-height: var(--cb-lh-label);
+  }
+}
