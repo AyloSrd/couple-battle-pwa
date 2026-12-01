@@ -15,15 +15,13 @@ const roster: TRoster = [
 ];
 const deck: TQuestion[] = Array.from({ length: 3 }, (_, i) => ({
   id: i + 1,
-  theme: 'childhood',
-  difficulty: 'easy',
   type: 'who_of_two',
   you: `q${i + 1}`,
   name: `q${i + 1}`,
 }));
 
 function askGame(): TGameAt<'ask'> {
-  const g = newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck });
+  const g = newGame({ roster, mode: 'dilemma', deck });
   if (!isAt(g, 'ask')) throw new Error('expected an ask step');
   return g;
 }

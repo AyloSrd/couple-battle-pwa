@@ -48,7 +48,7 @@ describe('golden traces — the new machine replays the legacy recording', () =>
   });
 
   it.each(ALL_CASES.map((c) => [c.name, c] as const))('%s', (name, c) => {
-    const start = newGame({ roster: goldenRoster(c.couples), mode: c.mode, difficulty: 'mix', themes: [], deck: c.deck });
+    const start = newGame({ roster: goldenRoster(c.couples), mode: c.mode, deck: c.deck });
     expect(runTrace(start, observe, act)).toEqual(recorded[name]);
   });
 });

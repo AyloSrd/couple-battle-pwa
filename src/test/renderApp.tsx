@@ -8,7 +8,7 @@ import type { TLang } from '@/shared/i18n';
 import type { TQuestion } from '@/shared/questions';
 import { bootTestSave } from './expectSynced';
 
-type TTestAppOptions = {
+export type TTestAppOptions = {
   /** What storage holds before boot (a previous session). */
   seed?: Parameters<typeof bootTestSave>[0];
   /** UI language (saved settings); default English. */

@@ -1,21 +1,17 @@
-import { GameDifficulty, Mode } from '@/shared/game/domain/types';
-import type { TMode, TGameDifficulty, TThemeId } from '@/shared/game/domain/types';
+import { Mode } from '@/shared/game/domain/types';
+import type { TMode } from '@/shared/game/domain/types';
 import { QuestionType } from './types';
 import type { TQuestion, TQuestionFilter, TQuestionType } from './types';
 
-/** Pure filter shared by every adapter (`lang` picks the adapter's array). `mix`, an empty or
- *  omitted list → no constraint on that axis; `excludeIds` drops already-seen questions. */
+/** Pure filter shared by every adapter (`lang` picks the adapter's array). An empty or omitted
+ *  list → no constraint on that axis; `excludeIds` drops already-seen questions. */
 export function filterQuestions(questions: TQuestion[], filter: Omit<TQuestionFilter, 'lang'>): TQuestion[] {
-  const { types, difficulty, themes, excludeIds } = filter;
+  const { types, excludeIds } = filter;
   const typeSet = types && types.length > 0 ? new Set(types) : null;
-  const themeSet = themes && themes.length > 0 ? new Set(themes) : null;
   const excludeSet = excludeIds && excludeIds.length > 0 ? new Set(excludeIds) : null;
-  const byDifficulty = difficulty && difficulty !== GameDifficulty.Mix ? difficulty : null;
 
   return questions.filter((q) => {
     if (typeSet && !typeSet.has(q.type)) return false;
-    if (byDifficulty && q.difficulty !== byDifficulty) return false;
-    if (themeSet && !themeSet.has(q.theme)) return false;
     if (excludeSet && excludeSet.has(q.id)) return false;
     return true;
   });
@@ -44,8 +40,6 @@ export function deckSizeFor(mode: TMode, coupleCount: number): number {
 
 export type TDrawDeckOptions = {
   mode: TMode;
-  difficulty: TGameDifficulty;
-  themes: TThemeId[];
   seenIds: number[];
   size: number;
 };
@@ -58,22 +52,20 @@ export function drawDeck(
   rng: () => number = Math.random,
 ): TQuestion[] {
   if (options.mode === Mode.Ultime) return drawUltimeDeck(questions, options, rng);
-  const { mode, difficulty, themes, seenIds, size } = options;
-  if (mode === Mode.Flash) return drawFlashBlock(...flashPools(questions, options, seenIds), size, rng);
-  const pool = filterQuestions(questions, { types: modeQuestionTypes(mode), difficulty, themes, excludeIds: seenIds });
+  const { mode, seenIds, size } = options;
+  if (mode === Mode.Flash) return drawFlashBlock(...flashPools(questions, seenIds), size, rng);
+  const pool = filterQuestions(questions, { types: modeQuestionTypes(mode), excludeIds: seenIds });
   return shuffle(pool, rng).slice(0, size);
 }
 
-/** The classic Flash pool and the choice pool, filtered alike (difficulty, themes, unseen). */
+/** The classic Flash pool and the choice pool, both unseen. */
 function flashPools(
   questions: TQuestion[],
-  { difficulty, themes }: TDrawDeckOptions,
   excludeIds: number[],
 ): [classicPool: TQuestion[], choicePool: TQuestion[]] {
-  const filter = { difficulty, themes, excludeIds };
   return [
-    filterQuestions(questions, { ...filter, types: modeQuestionTypes(Mode.Flash) }),
-    filterQuestions(questions, { ...filter, types: [QuestionType.Choice] }),
+    filterQuestions(questions, { types: modeQuestionTypes(Mode.Flash), excludeIds }),
+    filterQuestions(questions, { types: [QuestionType.Choice], excludeIds }),
   ];
 }
 
@@ -92,34 +84,24 @@ export function drawFlashBlock(classicPool: TQuestion[], choicePool: TQuestion[]
 /**
  * Ultime reads its deck by fixed offsets (Flash, Dilemma, rapid-fire), so each segment is drawn
  * from its own pool: a short segment would shift the next into the wrong round, so it empties
- * the deck (error.deckEmpty). The Flash block holds one choice card (`drawFlashBlock`). Rapid-fire draws `open` easy/medium only (Hard falls back to both).
+ * the deck (error.deckEmpty). The Flash block holds one choice card (`drawFlashBlock`). Rapid-fire draws `open` questions.
  */
 function drawUltimeDeck(questions: TQuestion[], options: TDrawDeckOptions, rng: () => number): TQuestion[] {
-  const { difficulty, themes, seenIds, size } = options;
+  const { seenIds, size } = options;
   const deck: TQuestion[] = [];
-  const take = (
-    filter: Omit<TQuestionFilter, 'lang' | 'excludeIds'>,
-    count: number,
-    keep: (q: TQuestion) => boolean = () => true,
-  ): boolean => {
-    const pool = filterQuestions(questions, { ...filter, excludeIds: [...seenIds, ...deck.map((q) => q.id)] });
-    const drawn = shuffle(pool.filter(keep), rng).slice(0, count);
+  const take = (types: TQuestionType[], count: number): boolean => {
+    const pool = filterQuestions(questions, { types, excludeIds: [...seenIds, ...deck.map((q) => q.id)] });
+    const drawn = shuffle(pool, rng).slice(0, count);
     deck.push(...drawn);
     return drawn.length === count;
   };
 
-  const rapidDifficulty =
-    difficulty === GameDifficulty.Easy || difficulty === GameDifficulty.Medium ? difficulty : GameDifficulty.Mix;
-  const flashBlock = drawFlashBlock(...flashPools(questions, options, seenIds), FLASH_SHARED, rng);
+  const flashBlock = drawFlashBlock(...flashPools(questions, seenIds), FLASH_SHARED, rng);
   deck.push(...flashBlock);
   const complete =
     flashBlock.length === FLASH_SHARED &&
-    take({ types: modeQuestionTypes(Mode.Dilemma), difficulty, themes }, ULTIME_DILEMMA) &&
-    take(
-      { types: [QuestionType.Open], difficulty: rapidDifficulty, themes },
-      size - FLASH_SHARED - ULTIME_DILEMMA,
-      (q) => q.difficulty !== GameDifficulty.Hard,
-    );
+    take(modeQuestionTypes(Mode.Dilemma), ULTIME_DILEMMA) &&
+    take([QuestionType.Open], size - FLASH_SHARED - ULTIME_DILEMMA);
   return complete ? deck : [];
 }
 

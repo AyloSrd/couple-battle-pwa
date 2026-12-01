@@ -2,11 +2,11 @@ import type { ReactElement } from 'react';
 import { expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import { soundEngine } from '@/shared/sound';
-import { renderWithApp } from './renderApp';
+import { renderWithApp, type TTestAppOptions } from './renderApp';
 
 /** Leak tests: mount under StrictMode (app providers, French, spied sound), then check nothing
  *  outlives the unmount (timers, window/document listeners). */
-export function mountLeakChecked(ui: ReactElement) {
+export function mountLeakChecked(ui: ReactElement, options: TTestAppOptions = {}) {
   // Warm-up: react-dom's first render adds permanent document listeners (selectionchange).
   render(<span />).unmount();
   vi.useFakeTimers();
@@ -15,7 +15,7 @@ export function mountLeakChecked(ui: ReactElement) {
   const adds = targets.map((t) => vi.spyOn(t, 'addEventListener'));
   const removes = targets.map((t) => vi.spyOn(t, 'removeEventListener'));
 
-  const view = renderWithApp(ui, { lang: 'fr', strict: true });
+  const view = renderWithApp(ui, { lang: 'fr', strict: true, ...options });
 
   const tally = (calls: unknown[][]) => {
     const byType: Record<string, number> = {};
@@ -39,5 +39,5 @@ export function mountLeakChecked(ui: ReactElement) {
     vi.useRealTimers();
   }
 
-  return { play, unmountAndAssertClean };
+  return { play, app: view.app, unmountAndAssertClean };
 }

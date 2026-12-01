@@ -18,6 +18,14 @@ const card = (name: string) => screen.getByRole('heading', { level: 3, name }).c
 describe('ModeView', () => {
   beforeEach(() => navigate.mockClear());
 
+  it('is step 2 of 3: the meter in the top bar', () => {
+    renderWithApp(<ModeView />, { draft: { roster } });
+    const meter = screen.getByRole('progressbar');
+    expect(meter).toHaveAttribute('aria-valuemax', '3');
+    expect(meter).toHaveAttribute('aria-valuenow', '2');
+    expect(meter.querySelectorAll('i.on')).toHaveLength(2);
+  });
+
   it('navigates nowhere until a card is picked', () => {
     renderWithApp(<ModeView />, { draft: { roster } });
     expect(navigate).not.toHaveBeenCalled();

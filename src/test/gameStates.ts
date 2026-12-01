@@ -11,7 +11,7 @@ export const testRoster: TRoster = [
 
 /** The bank the test deck's ids resolve to (the deck itself holds ids + types only). */
 export const testQuestions: TQuestion[] = [1, 2, 3, 4].map((id) => ({
-  ...{ id, theme: 'childhood', difficulty: 'easy', type: 'open' },
+  ...{ id, type: 'open' },
   ...{ you: `q${id}`, name: `q${id} de {name}` },
 }));
 
@@ -39,7 +39,7 @@ function stepOf(kind: TStepKind, couple: number, side: 'answerers' | 'guessers')
  *  screen without driving the machine there. */
 export function gameAt<K extends TStepKind>(kind: K, at: TAt = {}): TGameAt<K> {
   const roster = at.roster ?? testRoster;
-  const { ctx } = newGame({ roster, mode: 'ultime', difficulty: 'mix', themes: [], deck: testQuestions });
+  const { ctx } = newGame({ roster, mode: 'ultime', deck: testQuestions });
   const step = stepOf(kind, at.couple ?? 0, at.side ?? 'answerers');
   return { ctx: { ...ctx, seg: segOf(kind, at.round ?? 0) }, step } as TGameAt<K>;
 }
@@ -53,8 +53,6 @@ export function questionFor(game: Parameters<typeof cardOf>[0], bank: readonly T
 /** A choice question (P14): one `question`, three `options`; the same words for the answerer and the guesser. */
 export const choiceQuestion = (id = 1): Extract<TQuestion, { type: 'choice' }> => ({
   id,
-  theme: 'homeDaily',
-  difficulty: 'easy',
   type: 'choice',
   question: `Card ${id} question`,
   options: [`Card ${id} option zero`, `Card ${id} option one is long enough that it has to wrap over several lines`, `Card ${id} option two`],
@@ -63,8 +61,6 @@ export const choiceQuestion = (id = 1): Extract<TQuestion, { type: 'choice' }> =
 /** A classic question of `type` with id 1 (`you` / `name` as the other screen tests write them). */
 export const classicQuestion = (type: 'open' | 'this_or_that' | 'yes_no' | 'who_of_two'): TQuestion => ({
   id: 1,
-  theme: 'childhood',
-  difficulty: 'easy',
   type,
   you: 'Q?',
   name: 'Q de {name}?',

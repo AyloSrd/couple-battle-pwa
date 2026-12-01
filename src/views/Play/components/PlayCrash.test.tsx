@@ -15,7 +15,7 @@ describe('PlayCrash — /play error screen', () => {
   it('Retry remounts Play (resumes from the last write); Quit game throws the game away', () => {
     const onRetry = vi.fn();
     const { app } = renderWithApp(<PlayCrash onRetry={onRetry} />);
-    app.store.startGame(newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: [{ id: 1, type: 'who_of_two' }] }));
+    app.store.startGame(newGame({ roster, mode: 'dilemma', deck: [{ id: 1, type: 'who_of_two' }] }));
 
     expect(screen.getByRole('heading', { name: en['crash.title'] })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: en['crash.retry'] }));

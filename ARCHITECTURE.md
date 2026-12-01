@@ -29,7 +29,7 @@ The doc below uses an RPG inventory as its running example. Translate as follows
 |---|---|
 | `shared/catalog` (items.json) | `shared/questions` — bundled `questions.fr.json` / `questions.en.json` / `questions.es.json` / `questions.it.json`; synchronous port `TQuestionsApi { list(filter: TQuestionFilter): TQuestion[] }`; adapter `json.ts` Zod-parses a language on first use, once |
 | `shared/save` (IndexedDB) | `shared/save` — two `localStorage` keys, each a `{ v, savedAt, data }` envelope: `cb.profile` (`{ settings, seenIds, guidelinesSeen, soloBest }`) and `cb.game` (the running `TGame`); `cb.profile.bad` keeps the first unreadable profile. One synchronous `TSaveApi` port (`load` / `write` / `remove`), one save store (`application/store.ts`) |
-| `views/Inventory` etc. | `views/Home`, `views/Setup`, `views/Mode`, `views/Difficulty`, `views/Settings`, `views/HowToPlay`, `views/Legal`, `views/Play` |
+| `views/Inventory` etc. | `views/Home`, `views/Setup`, `views/Mode`, `views/Intro`, `views/Settings`, `views/HowToPlay`, `views/Legal`, `views/Play` |
 | domain services (`canEquip`) | `drawDeck`, `reduce(machine, event)`, `applyScore`, `rankTeams`, … — the game reducer lives in `views/Play/domain/` and is **always tested** |
 | `Hud` | `shared/Chrome` — `PixelButton`, `AnswerButton`, `BackButton`, `ChipButton`, `PixelPanel`, `ProgressDots`, `TopBar`, `Sheet`, `LanguagePicker`, `Notice`, … styled from `handoff/design/tokens.css` (see "UI kit" below) |
 
@@ -764,6 +764,8 @@ useEffect(() => {
 
 **Scripted animations** (`views/Intro`): the storyboard is pure data in `domain/` (tracks of keys, a pose function, no React or CSS), one file per mode (the key-writing helpers they share live in `keys.ts`), and each mode has one scene component that draws it (`Stage` picks it by mode); the component plays it with `element.animate` in one effect (the browser's animation clock is the external system), plays it once and holds on the last step, and cancels every animation on cleanup (the effect also exposes `seek`, which the step arrows use). Reduce Motion, or no `animate` support, shows the poster pose and the steps as a list; a storyboard whose duration is 0 is always that still picture, and every mode has a storyboard.
 
+**Game flow:** Setup → Mode → Intro → Play. The Intro screen is step 3 of 3 and starts the game (its own `utils/useStartGame.ts` draws the deck and saves the game); picking questions reads only the type and the seen ids. The question bank's `theme` and `difficulty` fields are editorial labels the code does not read.
+
 ### No anonymous functions for **event handlers** in JSX
 
 Extract a child that closes over the id, or a `makeEquipHandler(id)` factory.
@@ -804,7 +806,7 @@ Functional `setState` when next depends on previous. Lazy `useState(() => …)` 
 ### UI kit (`shared/Chrome`)
 
 - **Buttons own their click sound.** `PixelButton`, `AnswerButton`, `ChipButton` play `sfx` on click (default `'sfx.tap'`; `BackButton` `'sfx.back'`). Pass another id (`sfx="sfx.select"`) instead of calling `sound.play` in the handler; `sfx={null}` only when the handler picks the sound (outcome-dependent, or also reached by keyboard). Plain `<button>`s (cards, tiles, switches) still play their own.
-- **One button size scale.** `PixelButton size="md"` (default: the variant's token height) or `size="lg"` (76 px: start, verdict, answer). Views do not patch a button's height in their `view.css`. The two exceptions are not buttons-with-a-label but their own looks: Setup's couple-count numerals and Difficulty's emoji theme tiles.
+- **One button size scale.** `PixelButton size="md"` (default: the variant's token height) or `size="lg"` (76 px: start, verdict, answer). Views do not patch a button's height in their `view.css`. The one exception is not a button-with-a-label but its own look: Setup's couple-count numerals.
 - **`TopBar`** is every screen's top bar: `back` = a route or a handler (Setup steps back inside its wizard first), children on the right (dots, chip, language menu). No hand-rolled `.cb-topbar` + `handleBack` in views.
 - **`Sheet`** is every modal (pause, confirmations, deck empty): `label`, optional `title`, children; `cb-dialog__text` for the question, `cb-row-2` for the button pair. Destructive or progress-losing actions (discard a saved game, quit, reset seen questions) confirm in a `Sheet`.
 - **`LanguagePicker`** (`variant="menu"` on Home, `"row"` in Settings) is the only language control.

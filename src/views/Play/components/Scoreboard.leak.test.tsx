@@ -12,8 +12,6 @@ const game = {
       { teamId: 't2', avatarId: 'bears', players: ['Cleo', 'Dan'] },
     ],
     mode: 'dilemma',
-    difficulty: 'easy',
-    themes: [],
     deck: [],
     scores: { t1: 2, t2: 1 },
     history: [],

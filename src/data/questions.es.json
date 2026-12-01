@@ -4136,22 +4136,6 @@
   "name": "¿{name} ha fingido dormir alguna vez para librarse de una tarea?"
  },
  {
-  "id": 518,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "¿Cuál es tu tipo de beso favorito?",
-  "name": "¿Cuál es el tipo de beso favorito de {name}?"
- },
- {
-  "id": 519,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "¿Abrazos o besos?",
-  "name": "{name}: ¿abrazos o besos?"
- },
- {
   "id": 520,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4192,14 +4176,6 @@
   "name": "¿Cuál es la técnica de ligue estrella de {name}?"
  },
  {
-  "id": 525,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "¿Dónde fue el primerísimo beso con tu pareja?",
-  "name": "¿Dónde fue el primerísimo beso de {name} y su pareja?"
- },
- {
   "id": 526,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4214,14 +4190,6 @@
   "type": "open",
   "you": "¿Qué emoji sacas para ligar por mensaje?",
   "name": "¿Qué emoji saca {name} para ligar por mensaje?"
- },
- {
-  "id": 528,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "¿Dónde te encantan los besos, exactamente?",
-  "name": "¿Dónde le encantan los besos a {name}, exactamente?"
  },
  {
   "id": 529,
@@ -4254,14 +4222,6 @@
   "type": "open",
   "you": "¿Qué olor de tu pareja te hace perder un poco la cabeza?",
   "name": "¿Qué olor de su pareja le hace perder un poco la cabeza a {name}?"
- },
- {
-  "id": 533,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "¿Cuándo fue tu último mensaje un poco picante?",
-  "name": "¿Cuándo fue el último mensaje un poco picante de {name}?"
  },
  {
   "id": 534,
@@ -4304,14 +4264,6 @@
   "name": "¿Quién de los dos pide más abrazos?"
  },
  {
-  "id": 539,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "who_of_two",
-  "you": "¿Quién de los dos besa mejor, según tú?",
-  "name": "¿Quién de los dos besa mejor, según tú?"
- },
- {
   "id": 540,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4342,22 +4294,6 @@
   "type": "this_or_that",
   "you": "¿De la mano o con el brazo sobre los hombros?",
   "name": "{name}: ¿de la mano o con el brazo sobre los hombros?"
- },
- {
-  "id": 544,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "¿Beso en la frente o beso en el cuello?",
-  "name": "{name}: ¿beso en la frente o beso en el cuello?"
- },
- {
-  "id": 545,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "yes_no",
-  "you": "¿Te gustan los besos en público?",
-  "name": "¿A {name} le gustan los besos en público?"
  },
  {
   "id": 546,
@@ -4406,22 +4342,6 @@
   "type": "open",
   "you": "¿Qué gesto te derrite al instante?",
   "name": "¿Qué gesto derrite a {name} al instante?"
- },
- {
-  "id": 552,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "¿Qué hace que sientas que te desean?",
-  "name": "¿Qué hace que {name} sienta que le desean?"
- },
- {
-  "id": 553,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "¿Qué es lo que más te enciende?",
-  "name": "¿Qué es lo que más enciende a {name}?"
  },
  {
   "id": 554,
@@ -4496,14 +4416,6 @@
   "name": "¿Cuándo fue la última vez que {name} presumió de su pareja delante de sus amistades?"
  },
  {
-  "id": 563,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "¿Qué es lo más sexy que hace tu pareja sin darse cuenta, según tú?",
-  "name": "¿Qué es lo más sexy que hace su pareja sin darse cuenta, según {name}?"
- },
- {
   "id": 564,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4552,14 +4464,6 @@
   "name": "¿Quién de los dos se disculpa primero después de una discusión?"
  },
  {
-  "id": 570,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "who_of_two",
-  "you": "¿Quién de los dos aguantaría más tiempo sin besos?",
-  "name": "¿Quién de los dos aguantaría más tiempo sin besos?"
- },
- {
   "id": 571,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4582,14 +4486,6 @@
   "type": "this_or_that",
   "you": "¿Cena a la luz de las velas o pizza en la cama?",
   "name": "{name}: ¿cena a la luz de las velas o pizza en la cama?"
- },
- {
-  "id": 574,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "this_or_that",
-  "you": "¿Baile lento en la cocina o besuqueo en el sofá?",
-  "name": "{name}: ¿baile lento en la cocina o besuqueo en el sofá?"
  },
  {
   "id": 575,
@@ -4638,14 +4534,6 @@
   "type": "open",
   "you": "¿Qué es lo más valioso de tu relación, según tú?",
   "name": "¿Qué es lo más valioso de su relación, según {name}?"
- },
- {
-  "id": 581,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "¿Qué hace tan especiales los momentos íntimos con tu pareja, para ti?",
-  "name": "¿Qué hace tan especiales sus momentos íntimos, para {name}?"
  },
  {
   "id": 582,
@@ -4702,14 +4590,6 @@
   "type": "open",
   "you": "¿Qué canción te hace pensar en tu pareja sin que lo sepa?",
   "name": "¿Qué canción hace pensar a {name} en su pareja sin que lo sepa?"
- },
- {
-  "id": 589,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "¿Cuál es el lugar más atrevido donde te animarías a besar a tu pareja?",
-  "name": "¿Cuál es el lugar más atrevido donde {name} se animaría a besar a su pareja?"
  },
  {
   "id": 590,
@@ -4792,14 +4672,6 @@
   "name": "¿Quién de los dos ligaría peor con una persona desconocida?"
  },
  {
-  "id": 600,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "who_of_two",
-  "you": "¿Quién de los dos propondría primero una noche de juegos picantes?",
-  "name": "¿Quién de los dos propondría primero una noche de juegos picantes?"
- },
- {
   "id": 601,
   "theme": "loveIntimacy",
   "difficulty": "hard",
@@ -4814,14 +4686,6 @@
   "type": "this_or_that",
   "you": "¿Boda secreta en Las Vegas o gran boda con todo el mundo?",
   "name": "{name}: ¿boda secreta en Las Vegas o gran boda con todo el mundo?"
- },
- {
-  "id": 603,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "yes_no",
-  "you": "¿Besarías a tu pareja ante una kiss cam en pantalla gigante?",
-  "name": "¿{name} besaría a su pareja ante una kiss cam en pantalla gigante?"
  },
  {
   "id": 604,
@@ -9716,18 +9580,6 @@
   ]
  },
  {
-  "id": 1189,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "Estáis a punto de besaros y os chocáis con la nariz. ¿Qué haces justo después?",
-  "options": [
-   "Me aparto y anuncio «Segunda toma». Las tomas falsas se quedan en casa.",
-   "Doy un beso en la nariz. Es el primer paso de la reparación.",
-   "Me tomo una pausa para reírme. El beso sigue después del descanso."
-  ]
- },
- {
   "id": 1190,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -9737,18 +9589,6 @@
    "Busco el primer cumplido. Quiero ver si me lo veía venir.",
    "Busco el primer plan para vernos. ¿Cuántos días tardamos en quedar?",
    "Vuelvo al primer chiste. Quiero comprobar si sigue haciendo gracia."
-  ]
- },
- {
-  "id": 1191,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "Volvéis de una noche genial y os quedan treinta segundos en el ascensor. ¿Qué haces?",
-  "options": [
-   "Retomo el estribillo que cantábamos de vuelta. Aunque no me sepa la letra.",
-   "Doy un beso antes de que los bolsos y los zapatos reclamen su turno.",
-   "Propongo un selfi. La luz del ascensor es nuestro filtro particular."
   ]
  },
  {
@@ -9785,18 +9625,6 @@
    "Cuento de dónde viene. Empiezo con «¿Te acuerdas de aquel cruasán?».",
    "Pregunto si yo también tengo un apodo secreto. Ahora me toca enterarme.",
    "Lo asumo y empiezo a usarlo en voz alta. Ya que estamos, lo disfruto."
-  ]
- },
- {
-  "id": 1195,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "choice",
-  "question": "Tu pareja te pregunta cuándo quisiste un beso sin atreverte a decirlo. ¿Qué momento eliges?",
-  "options": [
-   "Elijo aquella noche que seguimos hablando veinte minutos en la puerta.",
-   "Elijo el ataque de risa en la cocina, justo cuando se quemaba la cena.",
-   "Elijo aquel trayecto en que te dormiste en mi hombro antes de la última parada."
   ]
  }
 ]

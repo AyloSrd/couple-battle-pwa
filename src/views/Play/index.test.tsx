@@ -11,10 +11,10 @@ import { gameAt, testQuestions } from '@/test/gameStates';
 import { PlayView } from './index';
 
 const solo: TRoster = [{ teamId: 't1', avatarId: 'otters', players: ['Ana', 'Bo'] }];
-const q = (id: number, type: Exclude<TQuestion['type'], 'choice'>, you: string): TQuestion => ({ id, theme: 'childhood', difficulty: 'easy', type, you, name: `${you} {name}` });
+const q = (id: number, type: Exclude<TQuestion['type'], 'choice'>, you: string): TQuestion => ({ id, type, you, name: `${you} {name}` });
 
 function mountPlay(mode: TMode, deck: TQuestion[], app: TTestApp = createTestApp({ questions: deck })) {
-  if (!app.store.get().game) app.store.startGame(newGame({ roster: solo, mode, difficulty: 'mix', themes: [], deck }));
+  if (!app.store.get().game) app.store.startGame(newGame({ roster: solo, mode, deck }));
   const root = createRootRoute({
     component: () => (
       <TestProviders app={app}>
@@ -200,6 +200,9 @@ describe('PlayView — the machine end to end, on the save store', () => {
     expect(after?.step).toEqual({ kind: 'ask', q: 0 });
     expect(after?.ctx.deck).toEqual(before?.ctx.deck);
     expect(after?.ctx.seq).toBe(2);
+    expect(after?.ctx.roster).toEqual(before?.ctx.roster);
+    expect(after?.ctx.mode).toBe(before?.ctx.mode);
+    expect(Object.keys(after!.ctx).sort()).toEqual(['deck', 'history', 'mode', 'roster', 'scores', 'seg', 'seq']);
     expectSynced(app.store, app.api);
   });
 

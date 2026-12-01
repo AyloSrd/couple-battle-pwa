@@ -14,8 +14,6 @@ const game = {
   ctx: {
     roster: roster.map((r) => ({ ...r, players: [...r.players] as [string, string] })),
     mode: 'dilemma',
-    difficulty: 'easy',
-    themes: [],
     deck: [],
     scores: { t1: 3, t2: 3 },
     history: [

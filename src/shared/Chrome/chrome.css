@@ -352,7 +352,7 @@ button.cb-chip {
   margin: 0;
 }
 
-/* ---------- mode / option card (V-ModeSelect, difficulty) ---------- */
+/* ---------- mode / option card (V-ModeSelect) ---------- */
 .cb-mode {
   display: flex;
   align-items: center;
@@ -380,11 +380,6 @@ button.cb-chip {
 .cb-mode p {
   margin: 0;
   color: var(--cb-text-muted);
-}
-/* selectable option card (difficulty) — chosen = gold outline + glow */
-.cb-mode[aria-pressed='true'] {
-  border-color: var(--cb-gold-lo);
-  box-shadow: 0 0 0 3px var(--cb-gold), 0 0 24px rgba(255, 194, 31, 0.5), var(--cb-e2);
 }
 
 /* ---------- team art boxes: the art fills the box, else the team's initial ---------- */

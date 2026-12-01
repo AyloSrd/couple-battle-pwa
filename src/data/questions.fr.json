@@ -4136,22 +4136,6 @@
   "name": "Est-ce que {name} a déjà fait semblant de dormir pour esquiver une corvée ?"
  },
  {
-  "id": 518,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "C'est quoi ton type de bisou préféré ?",
-  "name": "C'est quoi le type de bisou préféré de {name} ?"
- },
- {
-  "id": 519,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Câlins ou bisous ?",
-  "name": "{name} : câlins ou bisous ?"
- },
- {
   "id": 520,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4192,14 +4176,6 @@
   "name": "C'est quoi la technique de drague signature de {name} ?"
  },
  {
-  "id": 525,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Il a eu lieu où, votre tout premier bisou ?",
-  "name": "Il a eu lieu où, le tout premier bisou de {name} et de son/sa partenaire ?"
- },
- {
   "id": 526,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4214,14 +4190,6 @@
   "type": "open",
   "you": "Quel emoji tu dégaines pour flirter par texto ?",
   "name": "Quel emoji {name} dégaine pour flirter par texto ?"
- },
- {
-  "id": 528,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Tu adores les bisous où, exactement ?",
-  "name": "{name} adore les bisous où, exactement ?"
  },
  {
   "id": 529,
@@ -4254,14 +4222,6 @@
   "type": "open",
   "you": "Quelle odeur sur ton/ta partenaire te rend un peu dingue ?",
   "name": "Quelle odeur sur son/sa partenaire rend {name} un peu dingue ?"
- },
- {
-  "id": 533,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "C'était quand, ton dernier texto un peu coquin ?",
-  "name": "C'était quand, le dernier texto un peu coquin de {name} ?"
  },
  {
   "id": 534,
@@ -4304,14 +4264,6 @@
   "name": "Qui de vous deux réclame le plus de câlins ?"
  },
  {
-  "id": 539,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "who_of_two",
-  "you": "Qui de vous deux embrasse le mieux, selon lui/elle ?",
-  "name": "Qui de vous deux embrasse le mieux, selon lui/elle ?"
- },
- {
   "id": 540,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4342,22 +4294,6 @@
   "type": "this_or_that",
   "you": "Main dans la main ou bras autour des épaules ?",
   "name": "{name} : main dans la main ou bras autour des épaules ?"
- },
- {
-  "id": 544,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Bisou sur le front ou bisou dans le cou ?",
-  "name": "{name} : bisou sur le front ou bisou dans le cou ?"
- },
- {
-  "id": 545,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "yes_no",
-  "you": "Est-ce que tu aimes les bisous en public ?",
-  "name": "Est-ce que {name} aime les bisous en public ?"
  },
  {
   "id": 546,
@@ -4406,22 +4342,6 @@
   "type": "open",
   "you": "Quel geste te fait fondre direct ?",
   "name": "Quel geste fait fondre {name} direct ?"
- },
- {
-  "id": 552,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "Qu'est-ce qui te fait te sentir désiré(e) ?",
-  "name": "Qu'est-ce qui fait que {name} se sent désiré(e) ?"
- },
- {
-  "id": 553,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "C'est quoi ton turn-on numéro un ?",
-  "name": "C'est quoi le turn-on numéro un de {name} ?"
  },
  {
   "id": 554,
@@ -4496,14 +4416,6 @@
   "name": "C'était quand, la dernière fois que {name} a frimé avec son/sa partenaire devant ses potes ?"
  },
  {
-  "id": 563,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "C'est quoi le truc le plus sexy que ton/ta partenaire fait sans s'en rendre compte, selon toi ?",
-  "name": "C'est quoi le truc le plus sexy que son/sa partenaire fait sans s'en rendre compte, selon {name} ?"
- },
- {
   "id": 564,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4552,14 +4464,6 @@
   "name": "Qui de vous deux s'excuse en premier après une dispute ?"
  },
  {
-  "id": 570,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "who_of_two",
-  "you": "Qui de vous deux tiendrait le plus longtemps sans bisous ?",
-  "name": "Qui de vous deux tiendrait le plus longtemps sans bisous ?"
- },
- {
   "id": 571,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4582,14 +4486,6 @@
   "type": "this_or_that",
   "you": "Dîner aux chandelles ou pizza au lit ?",
   "name": "{name} : dîner aux chandelles ou pizza au lit ?"
- },
- {
-  "id": 574,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "this_or_that",
-  "you": "Slow dans la cuisine ou bécotage sur le canapé ?",
-  "name": "{name} : slow dans la cuisine ou bécotage sur le canapé ?"
  },
  {
   "id": 575,
@@ -4638,14 +4534,6 @@
   "type": "open",
   "you": "C'est quoi le plus précieux dans votre couple, selon toi ?",
   "name": "C'est quoi le plus précieux dans son couple, selon {name} ?"
- },
- {
-  "id": 581,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "Qu'est-ce qui rend vos moments intimes si spéciaux, pour toi ?",
-  "name": "Qu'est-ce qui rend leurs moments intimes si spéciaux, pour {name} ?"
  },
  {
   "id": 582,
@@ -4702,14 +4590,6 @@
   "type": "open",
   "you": "Quelle chanson te fait penser à ton/ta partenaire sans qu'il/elle le sache ?",
   "name": "Quelle chanson fait penser {name} à son/sa partenaire sans qu'il/elle le sache ?"
- },
- {
-  "id": 589,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "C'est quoi l'endroit le plus osé où tu oserais embrasser ton/ta partenaire ?",
-  "name": "C'est quoi l'endroit le plus osé où {name} oserait embrasser son/sa partenaire ?"
  },
  {
   "id": 590,
@@ -4792,14 +4672,6 @@
   "name": "Qui de vous deux serait le/la plus nul(le) pour draguer un(e) inconnu(e) ?"
  },
  {
-  "id": 600,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "who_of_two",
-  "you": "Qui de vous deux proposerait une soirée jeu coquin en premier ?",
-  "name": "Qui de vous deux proposerait une soirée jeu coquin en premier ?"
- },
- {
   "id": 601,
   "theme": "loveIntimacy",
   "difficulty": "hard",
@@ -4814,14 +4686,6 @@
   "type": "this_or_that",
   "you": "Mariage en douce à Vegas ou grand mariage avec tout le monde ?",
   "name": "{name} : mariage en douce à Vegas ou grand mariage avec tout le monde ?"
- },
- {
-  "id": 603,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "yes_no",
-  "you": "Est-ce que tu embrasserais ton/ta partenaire devant une kiss cam géante ?",
-  "name": "Est-ce que {name} embrasserait son/sa partenaire devant une kiss cam géante ?"
  },
  {
   "id": 604,
@@ -9716,18 +9580,6 @@
   ]
  },
  {
-  "id": 1189,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "Vous êtes sur le point de vous embrasser et vous vous cognez le nez. Tu fais quoi juste après ?",
-  "options": [
-   "Je recule et j’annonce « prise deux ». On garde le bêtisier pour nous.",
-   "Je donne un bisou sur le nez. Première étape de la réparation.",
-   "Je fais une pause fou rire. Le bisou reprendra après l’entracte."
-  ]
- },
- {
   "id": 1190,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -9737,18 +9589,6 @@
    "Je cherche le premier compliment. Je veux savoir si je l’avais vu venir.",
    "Je retrouve le premier plan pour se voir. On a mis combien de jours, déjà ?",
    "Je remonte à la première blague. Je veux voir si elle tient toujours debout."
-  ]
- },
- {
-  "id": 1191,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "Vous rentrez d’une super soirée à deux. Dans l’ascenseur, il reste trente secondes avant d’arriver. Tu fais quoi ?",
-  "options": [
-   "Je relance le refrain qu’on chantait en rentrant. Même sans les paroles.",
-   "Je fais un bisou avant que les sacs et les chaussures reprennent le dessus.",
-   "Je propose un selfie. La lumière d’ascenseur, c’est notre filtre à nous."
   ]
  },
  {
@@ -9785,18 +9625,6 @@
    "Je raconte l’origine. Ça commence par « Tu te souviens de ce croissant ? »",
    "Je demande si j’ai aussi un surnom secret. À mon tour d’être au courant.",
    "Je l’assume et je commence à l’utiliser à voix haute. Autant en profiter."
-  ]
- },
- {
-  "id": 1195,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "choice",
-  "question": "Ton partenaire te demande quand tu as eu envie d’un bisou sans oser le dire. Quel moment tu cites ?",
-  "options": [
-   "Je cite ce soir où on a parlé vingt minutes de plus sur le pas de la porte.",
-   "Je cite un fou rire en cuisine, quand le dîner a commencé à brûler.",
-   "Je cite un trajet où tu as dormi contre mon épaule avant le dernier arrêt."
   ]
  }
 ]

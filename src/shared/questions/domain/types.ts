@@ -1,6 +1,4 @@
 import { z } from 'zod';
-import { ZThemeIdSchema } from '@/shared/game/domain/types';
-import type { TGameDifficulty, TThemeId } from '@/shared/game/domain/types';
 import type { TLang } from '@/shared/i18n/domain/types';
 
 /** Question interaction type — drives the input/guess UI. */
@@ -14,14 +12,9 @@ export const QuestionType = {
 export type TQuestionType = (typeof QuestionType)[keyof typeof QuestionType];
 export const ZQuestionTypeSchema = z.enum(['open', 'this_or_that', 'yes_no', 'who_of_two', 'choice']);
 
-/** A question's intrinsic difficulty (no `mix`). */
-export const ZQuestionDifficultySchema = z.enum(['easy', 'medium', 'hard']);
-export type TQuestionDifficulty = z.infer<typeof ZQuestionDifficultySchema>;
-
+// The bundled rows also carry a theme and a level label: editorial only, never read by the code, so they are dropped here.
 const ZBaseQuestionSchema = z.object({
   id: z.number().int().positive(),
-  theme: ZThemeIdSchema,
-  difficulty: ZQuestionDifficultySchema,
 });
 
 /** Ids are language-independent. `you` addresses the answerer ("ton petit-déj ?"); `name` the table,
@@ -48,7 +41,5 @@ export type TQuestion = z.infer<typeof ZQuestionSchema>;
 export type TQuestionFilter = {
   lang: TLang;
   types?: TQuestionType[];
-  difficulty?: TGameDifficulty;
-  themes?: TThemeId[];
   excludeIds?: number[];
 };

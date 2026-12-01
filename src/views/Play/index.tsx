@@ -92,8 +92,8 @@ export const PlayView: FC = () => {
   const handleResume = () => setPause(false);
   const handleRestart = () => {
     if (!game) return;
-    const { roster, mode, difficulty, themes, deck, seq } = game.ctx;
-    const fresh = newGame({ roster, mode, difficulty, themes, deck }); // same deck
+    const { roster, mode, deck, seq } = game.ctx;
+    const fresh = newGame({ roster, mode, deck }); // same deck
     // seq stays monotonic, so no event from the old game can become legal again
     store.startGame({ ...fresh, ctx: { ...fresh.ctx, seq: seq + 1 } });
     setCountdownSeq(null);

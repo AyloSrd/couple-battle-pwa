@@ -50,7 +50,7 @@ const roster: TRoster = [
 
 const deck: TDeckCard[] = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, type: 'who_of_two' }));
 
-const config: TNewGameConfig = { roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck };
+const config: TNewGameConfig = { roster, mode: 'dilemma', deck };
 
 /** Play one whole question: next (after the UI countdown) → each couple's verdict. */
 function playQuestion(game: TGame, results: ('exact' | 'miss')[]): TGame {
@@ -60,16 +60,12 @@ function playQuestion(game: TGame, results: ('exact' | 'miss')[]): TGame {
 describe('questionText — addressee variant per screen', () => {
   const q: TQuestion = {
     id: 1,
-    theme: 'foodDrinks',
-    difficulty: 'easy',
     type: 'open',
     you: "C'est quoi ton petit-déj classique ?",
     name: "C'est quoi le petit-déj classique de {name} ?",
   };
   const whoOfTwo: TQuestion = {
     id: 2,
-    theme: 'random',
-    difficulty: 'easy',
     type: 'who_of_two',
     you: 'Qui de vous deux ronfle le plus ?',
     name: 'Qui de vous deux ronfle le plus ?',
@@ -213,7 +209,7 @@ function flashDeck(type: TQuestionType | TQuestionType[]): TDeckCard[] {
 }
 
 function flashConfig(type: TQuestionType | TQuestionType[], r: TRoster = flashRoster): TNewGameConfig {
-  return { roster: r, mode: 'flash', difficulty: 'mix', themes: [], deck: flashDeck(type) };
+  return { roster: r, mode: 'flash', deck: flashDeck(type) };
 }
 
 type TSlotFn<T> = (q: number, couple: number) => T;
@@ -495,7 +491,7 @@ describe('Flash machine — sofa sides', () => {
 function ultimeConfig(): TNewGameConfig {
   const size = 4 + 5 + 5 * 2; // shared flash 4 + dilemma 5 + rapid 5N, N=2 → 19
   const ultimeDeck: TDeckCard[] = Array.from({ length: size }, (_, i) => ({ id: i + 1, type: 'open' }));
-  return { roster: flashRoster, mode: 'ultime', difficulty: 'mix', themes: [], deck: ultimeDeck };
+  return { roster: flashRoster, mode: 'ultime', deck: ultimeDeck };
 }
 
 function ultimeRapidCouple(start: TGame, synchros: boolean[]): TGame {
@@ -735,7 +731,7 @@ describe('every real state fits the persisted game schema', () => {
 
   it.each(cases)('%s with %i couple(s), nominal deck', (mode, couples) => {
     const d = realDeck(mode, deckSizeFor(mode, couples));
-    playToFinalCheckingSaves({ roster: realRoster(couples), mode, difficulty: 'mix', themes: [], deck: d });
+    playToFinalCheckingSaves({ roster: realRoster(couples), mode, deck: d });
   });
 
   const shortCases = (['flash', 'ultime'] as const).flatMap((mode) =>
@@ -744,7 +740,7 @@ describe('every real state fits the persisted game schema', () => {
 
   it.each(shortCases)('%s with %i couple(s), short deck of %i', (mode, couples, size) => {
     const d = realDeck(mode, size);
-    const { maxQ, pastDeck } = playToFinalCheckingSaves({ roster: realRoster(couples), mode, difficulty: 'mix', themes: [], deck: d });
+    const { maxQ, pastDeck } = playToFinalCheckingSaves({ roster: realRoster(couples), mode, deck: d });
     // The cursor legitimately runs past the end of a short deck…
     expect(pastDeck).toBe(true);
     // …and in Ultime the stored q itself exceeds deck.length (the Dilemma segment is always 5),
@@ -755,7 +751,7 @@ describe('every real state fits the persisted game schema', () => {
   it('the scripted games reach all 12 non-final kinds and the final', () => {
     const kinds = new Set<TStepKind>();
     for (const mode of modes) {
-      playToFinalCheckingSaves({ roster: realRoster(2), mode, difficulty: 'mix', themes: [], deck: realDeck(mode, deckSizeFor(mode, 2)) }, kinds);
+      playToFinalCheckingSaves({ roster: realRoster(2), mode, deck: realDeck(mode, deckSizeFor(mode, 2)) }, kinds);
     }
     expect([...kinds].sort()).toEqual([...Object.keys(SCRIPT), 'final'].sort());
   });
@@ -909,7 +905,7 @@ describe('secret answers are validated and normalised', () => {
 
 describe('short deck — a slot with no card never sticks', () => {
   // 1 card for a 4-card Flash block: only round 0, Q1 has a card.
-  const shortGame = () => newGame({ roster: soloRoster, mode: 'flash', difficulty: 'mix', themes: [], deck: [{ id: 9, type: 'yes_no' }] });
+  const shortGame = () => newGame({ roster: soloRoster, mode: 'flash', deck: [{ id: 9, type: 'yes_no' }] });
 
   it('any answer is accepted and stored nowhere', () => {
     let g = play(shortGame(), NEXT, answer('yes')); // Q1 (card) locked

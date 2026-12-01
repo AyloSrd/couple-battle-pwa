@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { THEME_IDS } from '@/shared/game/domain/types';
 import { answerKey, newGame, type TDeckCard, type TGame } from '@/shared/game/domain/game';
 import { cardOf, reduce, type TGameEventBody } from '@/views/Play/domain/machine';
 import { bootTestSave, expectSynced } from '@/test/expectSynced';
@@ -24,7 +23,7 @@ const deck: TDeckCard[] = [
   { id: 13, type: 'yes_no' },
   { id: 14, type: 'choice' },
 ];
-const start = (): TGame => newGame({ roster, mode: 'flash', difficulty: 'mix', themes: [...THEME_IDS], deck });
+const start = (): TGame => newGame({ roster, mode: 'flash', deck });
 const play = (game: TGame, ...events: TGameEventBody[]): TGame => events.reduce((g, e) => reduce(g, { ...e, seq: g.ctx.seq }), game);
 const answer = (value: string): TGameEventBody => ({ type: 'answer', value });
 

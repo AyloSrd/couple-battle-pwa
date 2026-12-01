@@ -5,7 +5,7 @@ import { createTestApp, type TTestApp } from '@/test/renderApp';
 import { routeTree } from '../routeTree.gen';
 
 const roster = [{ teamId: 't1', avatarId: 'otters' as const, players: ['A', 'B'] as [string, string] }];
-const game = newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: [{ id: 1, type: 'who_of_two' }] });
+const game = newGame({ roster, mode: 'dilemma', deck: [{ id: 1, type: 'who_of_two' }] });
 
 /** Where a cold load of `path` lands, with the app in the given state (guards only, nothing rendered). */
 async function land(path: string, app: TTestApp = createTestApp()) {
@@ -20,9 +20,9 @@ describe('route guards (beforeLoad → redirect)', () => {
     expect(await land('/mode', createTestApp({ draft: { roster } }))).toBe('/mode');
   });
 
-  it('/difficulty needs a roster and a mode', async () => {
-    expect(await land('/difficulty', createTestApp({ draft: { roster } }))).toBe('/setup');
-    expect(await land('/difficulty', createTestApp({ draft: { roster, mode: 'flash' } }))).toBe('/difficulty');
+  it('has no /difficulty route: the flow is Setup, Mode, Intro, Play', () => {
+    const router = createRouter({ routeTree, context: createTestApp() });
+    expect(Object.keys(router.routesByPath).sort()).toEqual(['/', '/about', '/how-to-play', '/intro', '/legal', '/mode', '/play', '/settings', '/setup']);
   });
 
   it('/intro needs a roster and a mode; every mode (Flash, Dilemma, Ultime) has a script and stays on /intro', async () => {

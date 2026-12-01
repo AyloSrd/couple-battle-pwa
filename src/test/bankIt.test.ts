@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import type { TQuestion } from '@/shared/questions/domain/types';
+import type { TBankRow } from './bankRules';
 import { flagParticiples, IT_RULES, validateTranslatedBank, type TBankRule } from './bankIt';
 
 /** The validator, rule by rule: one passing case (the good bank) and one failing case per rule, on a small French fixture. */
 
-const FR: TQuestion[] = [
+const FR: TBankRow[] = [
   { id: 1, theme: 'childhood', difficulty: 'easy', type: 'open', you: "C'était quoi ton dessin animé préféré ?", name: "C'était quoi le dessin animé préféré de {name} ?" },
   { id: 2, theme: 'childhood', difficulty: 'easy', type: 'who_of_two', you: 'Qui de vous deux était le plus gourmand ?', name: 'Qui de vous deux était le plus gourmand ?' },
   { id: 3, theme: 'travel', difficulty: 'medium', type: 'yes_no', you: 'Tu as déjà raté un avion ?', name: 'Est-ce que {name} a déjà raté un avion ?' },
@@ -19,7 +19,7 @@ const FR: TQuestion[] = [
   },
 ];
 
-const IT: TQuestion[] = [
+const IT: TBankRow[] = [
   { id: 1, theme: 'childhood', difficulty: 'easy', type: 'open', you: "Qual era il tuo cartone animato preferito da bambino?", name: "Qual era il cartone animato preferito di {name} da bambino?" },
   { id: 2, theme: 'childhood', difficulty: 'easy', type: 'who_of_two', you: 'Chi di voi due mangiava di più da piccolo?', name: 'Chi di voi due mangiava di più da piccolo?' },
   { id: 3, theme: 'travel', difficulty: 'medium', type: 'yes_no', you: 'Hai mai perso un aereo?', name: 'Ha mai perso un aereo {name}?' },
@@ -35,8 +35,8 @@ const IT: TQuestion[] = [
 ];
 
 type TRow = Record<string, unknown>;
-const clone = (rows: TQuestion[]): TRow[] => JSON.parse(JSON.stringify(rows)) as TRow[];
-const rulesOf = (target: readonly unknown[], fr: TQuestion[] = FR) => [...new Set(validateTranslatedBank(target, fr, IT_RULES).map((p) => p.rule))].sort();
+const clone = (rows: TBankRow[]): TRow[] => JSON.parse(JSON.stringify(rows)) as TRow[];
+const rulesOf = (target: readonly unknown[], fr: TBankRow[] = FR) => [...new Set(validateTranslatedBank(target, fr, IT_RULES).map((p) => p.rule))].sort();
 /** The rules broken after `edit` changed row `id` of an otherwise good bank. */
 const breaks = (id: number, edit: (row: TRow) => void): TBankRule[] => {
   const rows = clone(IT);
@@ -230,7 +230,7 @@ describe('validateTranslatedBank: French leftovers', () => {
   });
 
   it('rejects a value equal to FR even when it would otherwise pass (a cognate)', () => {
-    const fr: TQuestion[] = [...FR.slice(0, 3), { ...FR[3]!, you: 'Mare o montagna?', name: 'Mare o montagna per {name}?' } as TQuestion, FR[4]!];
+    const fr: TBankRow[] = [...FR.slice(0, 3), { ...FR[3]!, you: 'Mare o montagna?', name: 'Mare o montagna per {name}?' } as TBankRow, FR[4]!];
     expect(rulesOf(clone(IT), fr)).toEqual(['fr-leftover']);
   });
 
@@ -258,14 +258,14 @@ describe('validateTranslatedBank: duplicates and @', () => {
   });
 
   it('accepts a duplicate that FR itself has (same `you` on both FR rows)', () => {
-    const fr: TQuestion[] = [...FR.slice(0, 3), { ...FR[3]!, you: 'Tu as déjà raté un avion ?' } as TQuestion, FR[4]!];
+    const fr: TBankRow[] = [...FR.slice(0, 3), { ...FR[3]!, you: 'Tu as déjà raté un avion ?' } as TBankRow, FR[4]!];
     const rows = clone(IT);
     rows[3]!.you = rows[2]!.you;
     expect(rulesOf(rows, fr)).toEqual([]);
   });
 
   it('rejects two choice rows with the same question', () => {
-    const fr: TQuestion[] = [...FR, { ...(FR[4] as Extract<TQuestion, { type: 'choice' }>), id: 6, question: 'Autre question ?' }];
+    const fr: TBankRow[] = [...FR, { ...(FR[4] as Extract<TBankRow, { type: 'choice' }>), id: 6, question: 'Autre question ?' }];
     const rows = [...clone(IT), { ...clone(IT)[4]!, id: 6 }];
     expect(validateTranslatedBank(rows, fr, IT_RULES)).toContainEqual(expect.objectContaining({ id: 6, rule: 'duplicate' }));
   });

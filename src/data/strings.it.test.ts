@@ -15,16 +15,16 @@ const dict = italian as Record<string, string>;
 const frDict = fr as Record<string, string>;
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
-/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (301 entries: the `legal.privacy` link label, the 13 new `howto.*` keys of the principles page and the 37 `intro.*` keys of the Intro screen included): the app's text. */
-const SHARED_SHA256 = '402f1a8dcb330185acbbaf454afddf0e1786464815682f8fa84b7c01670505de';
-const SHARED_COUNT = 301;
+/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (277 entries: the 24 `diff.*`, `theme.*` and `themes.*` keys are gone and `error.deckEmpty` no longer mentions themes; the `legal.privacy` link label, the 13 `howto.*` keys of the principles page and the 37 `intro.*` keys of the Intro screen are included): the app's text. */
+const SHARED_SHA256 = '8556e11931eba1a456a50ca445fc9dd4a72b977f320ea8898c71bb09e6d3b5a5';
+const SHARED_COUNT = 277;
 const CONTACT = 'support.couple.battle' + '@gmail.com';
 /** The app's legal text with its three differences applied, the same ones as in fr / en / es: the support address, "sito" for "app", "browser" for "iPhone". */
 const LEGAL_BODY =
   'Couple Battle™: marchio e concept depositati dai suoi creatori. Contatto: ' + CONTACT + '. Questo sito non raccoglie nessun dato personale: tutto resta nel tuo browser.';
 
 /**
- * Keys whose Italian value may equal the French one: the brand, mode and difficulty names (identical by design in fr / en / es),
+ * Keys whose Italian value may equal the French one: the brand and mode names (identical by design in fr / en / es),
  * the durations, and the digits. Anything else equal to FR is a French leftover. A value with no letter at all once its slots are
  * removed (emoji, digits) is tolerated without being listed.
  */
@@ -34,10 +34,6 @@ const SAME_AS_FR_ALLOWED: readonly string[] = [
   'count.1',
   'count.2',
   'count.3',
-  'diff.easy.name',
-  'diff.hard.name',
-  'diff.medium.name',
-  'diff.mix.name',
   'final.mismatch',
   'howto.flash.name',
   'howto.flash.title',
@@ -85,7 +81,7 @@ describe('strings.it.ts: shape', () => {
 });
 
 describe('strings.it.ts: the iPhone app\'s text, copied', () => {
-  it('every value but `legal.body` is the app\'s (one hash over the 301 shared entries)', () => {
+  it('every value but `legal.body` is the app\'s (one hash over the 277 shared entries)', () => {
     const entries = Object.entries(dict).filter(([key]) => key !== 'common.step' && key !== 'legal.body').sort(([a], [b]) => (a < b ? -1 : 1));
     expect(entries).toHaveLength(SHARED_COUNT);
     expect(createHash('sha256').update(JSON.stringify(entries)).digest('hex')).toBe(SHARED_SHA256);
@@ -101,7 +97,7 @@ describe('strings.it.ts: not French', () => {
   it('the allow-list only names keys that exist in FR (green on purpose: it cannot grow quietly)', () => {
     expect(SAME_AS_FR_ALLOWED.filter((key) => !(key in frDict))).toEqual([]);
     expect(new Set(SAME_AS_FR_ALLOWED).size).toBe(SAME_AS_FR_ALLOWED.length);
-    expect(SAME_AS_FR_ALLOWED.length).toBeLessThanOrEqual(18);
+    expect(SAME_AS_FR_ALLOWED.length).toBeLessThanOrEqual(14);
   });
 });
 

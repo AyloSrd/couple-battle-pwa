@@ -52,7 +52,7 @@ const typed = (type: TQType, truth?: string) => {
     step: { ...base.step, secrets: truth === undefined ? {} : { [answerKey('t1', 1)]: truth } },
   };
 };
-const typedQuestion = (type: TQType) => ({ id: 1, theme: 'childhood' as const, difficulty: 'easy' as const, type, you: 'Q?', name: 'Q de {name}?' });
+const typedQuestion = (type: TQType) => ({ id: 1, type, you: 'Q?', name: 'Q de {name}?' });
 // gameAt('guess'): round 0, couple 0 → Ana answered, Bo guesses.
 const mountTyped = (type: TQType, h: { dispatch?: TDispatch; truth?: string } = {}, lang: 'en' | 'fr' = 'en') =>
   renderScreen(
