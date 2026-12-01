@@ -336,13 +336,14 @@ describe('flash script: the story', () => {
 });
 
 /**
- * `script.ts`, `keys.ts`, `flash.ts` and `dilemma.ts` are shared byte for byte with the native app, which plays the same storyboards.
+ * `script.ts`, `keys.ts`, `flash.ts`, `dilemma.ts` and `ultime.ts` are shared byte for byte with the native app, which plays the same storyboards.
  * A change to any of them must be made in both repositories, and the pins below updated together.
  */
 const SCRIPT_SHA256 = 'fac652254103f225afe93123e067d237871f51676216935b0a0bf78f427dea15';
 const KEYS_SHA256 = '3bc019d5795fc047f9d7e3a3c6b0cc7deae8dd3c561009918b8f40c933aafb37';
 const FLASH_SHA256 = 'fbc8f496393bda15f2e7ff58ecb06d5d355b99161220fa825a961dab9b16c3d3';
 const DILEMMA_SHA256 = 'd5d5ca24de6c2e763d7767f055f8981616b25617bea6d3d7a27967ff35a3ff5f';
+const ULTIME_SHA256 = 'e4c0b4d341af890024024a2678efdcf1221abf8968a058799ee47cdcad1578c7';
 const sha256 = (file: string) => createHash('sha256').update(readFileSync(path.join(__dirname, file))).digest('hex');
 
 describe('storyboard files shared with the native app', () => {
@@ -360,5 +361,9 @@ describe('storyboard files shared with the native app', () => {
 
   it('dilemma.ts is unchanged', () => {
     expect(sha256('dilemma.ts')).toBe(DILEMMA_SHA256);
+  });
+
+  it('ultime.ts is unchanged', () => {
+    expect(sha256('ultime.ts')).toBe(ULTIME_SHA256);
   });
 });

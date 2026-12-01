@@ -1,10 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen, within } from '@testing-library/react';
 import { fr } from '@/data/strings.fr';
+import { modeIconSmall } from '@/shared/Chrome';
 import { renderScreen } from '@/test/renderScreen';
 import { dilemma } from '../../domain/dilemma';
 import { flash } from '../../domain/flash';
 import { propsOf, stepStart } from '../../domain/script';
+import { ultime } from '../../domain/ultime';
 import { Stage } from './index';
 
 type TFrame = { offset?: number; left?: string; top?: string; opacity?: number | string; transform?: string };
@@ -487,5 +489,92 @@ describe.each([
     const { container } = renderScreen(<Stage script={dilemma} />, 'fr');
     const ids = [...container.querySelectorAll('[data-track]')].map((el) => el.getAttribute('data-track'));
     expect([...ids].sort()).toEqual(dilemma.tracks.filter((t) => !t.id.startsWith('caption.')).map((t) => t.id).sort());
+  });
+});
+
+describe('Stage: the Ultime scene (a still picture, even when motion is allowed)', () => {
+  beforeEach(() => stubMatchMedia(false));
+
+  const ultimeSteps = ultime.captions.map((key) => fr[key as keyof typeof fr]);
+  const track = (container: HTMLElement, id: string) => container.querySelector<HTMLElement>(`[data-track="${id}"]`)!;
+
+  it('animates nothing and shows the steps as an ordered list, with no arrows', () => {
+    const { animate } = stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    expect(animate).not.toHaveBeenCalled();
+
+    const list = screen.getByTestId('intro-steps');
+    expect(list.tagName).toBe('OL');
+    expect([...list.querySelectorAll('li')].map((li) => li.textContent)).toEqual(ultimeSteps);
+    expect(ultimeSteps).toHaveLength(2);
+    expect(container.querySelectorAll('[data-track^="caption."]')).toHaveLength(0);
+    expect(screen.queryByTestId('intro-step-prev')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('intro-step-next')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: fr['intro.ultime.alt'] })).toBeInTheDocument();
+  });
+
+  it('keeps the 5 tracks in the picture, once each', () => {
+    stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    const ids = [...container.querySelectorAll('[data-track]')].map((el) => el.getAttribute('data-track'));
+    expect([...ids].sort()).toEqual(['row.1', 'row.2', 'row.3', 'row.4', 'stage']);
+    expect(ids).toHaveLength(5);
+  });
+
+  it('puts each row at its poster pose, in percent of the stage', () => {
+    stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    expect(track(container, 'stage').style.opacity).toBe('1');
+    [20, 118, 216, 314].forEach((y, index) => {
+      const row = track(container, `row.${index + 1}`);
+      expect(Math.abs(PERCENT(row.style.left) - (14 / 366) * 100)).toBeLessThan(0.01);
+      expect(Math.abs(PERCENT(row.style.top) - (y / 420) * 100)).toBeLessThan(0.01);
+      expect(row.style.left).toMatch(/%$/);
+      expect(row.style.top).toMatch(/%$/);
+    });
+  });
+
+  it('draws the four rows: round labels, mode names, sub lines, hidden number badges, the final in rapid-fire', () => {
+    stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    const rows: [string, string, string, string][] = [
+      ['row.1', 'Manche 1', fr['howto.flash.name'], fr['intro.ultime.r1']],
+      ['row.2', 'Manche 2', fr['howto.flash.name'], fr['intro.ultime.r2']],
+      ['row.3', 'Manche 3', fr['howto.dilemma.name'], fr['intro.ultime.r3']],
+      ['row.4', fr['intro.ultime.final'], fr['intro.ultime.rapid'], fr['intro.ultime.r4']],
+    ];
+    rows.forEach(([id, label, name, sub], index) => {
+      const row = track(container, id);
+      expect(within(row).getByText(label)).toBeInTheDocument();
+      expect(within(row).getByText(name)).toBeInTheDocument();
+      expect(within(row).getByText(sub)).toBeInTheDocument();
+      expect(within(row).getByText(String(index + 1))).toHaveAttribute('aria-hidden', 'true');
+    });
+    expect(within(track(container, 'stage')).getAllByText(fr['howto.flash.name'])).toHaveLength(2);
+    expect(within(track(container, 'stage')).getAllByText(fr['howto.dilemma.name'])).toHaveLength(1);
+  });
+
+  it('draws the Flash icon on rows 1 and 2, the Dilemma icon on row 3 and a crown on row 4', () => {
+    stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    const icon = (id: string) => track(container, id).querySelector('img');
+    expect(modeIconSmall('flash')).not.toBe('');
+    expect(modeIconSmall('flash')).not.toBe(modeIconSmall('dilemma'));
+    expect(icon('row.1')!.getAttribute('src')).toBe(modeIconSmall('flash'));
+    expect(icon('row.2')!.getAttribute('src')).toBe(modeIconSmall('flash'));
+    expect(icon('row.3')!.getAttribute('src')).toBe(modeIconSmall('dilemma'));
+    expect(icon('row.4')).toBeNull();
+    expect(within(track(container, 'row.4')).getByText('👑')).toBeInTheDocument();
+    expect(container.querySelectorAll('img')).toHaveLength(3);
+  });
+
+  it('is the same still picture with reduced motion', () => {
+    stubMatchMedia(true);
+    const { animate } = stubAnimate();
+    const { container } = renderScreen(<Stage script={ultime} />, 'fr');
+    expect(animate).not.toHaveBeenCalled();
+    expect([...screen.getByTestId('intro-steps').querySelectorAll('li')].map((li) => li.textContent)).toEqual(ultimeSteps);
+    expect(track(container, 'row.3')).toBeInTheDocument();
   });
 });

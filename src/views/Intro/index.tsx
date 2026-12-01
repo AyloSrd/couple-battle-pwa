@@ -7,13 +7,19 @@ import { Screen, TopBar, PixelButton } from '@/shared/Chrome';
 import { dilemma } from './domain/dilemma';
 import { flash } from './domain/flash';
 import type { TScript } from './domain/script';
+import { ultime } from './domain/ultime';
 import { Stage } from './components/Stage';
 import './view.css';
 
-/** The storyboard that explains a mode, or null when the mode has none yet (the route skips the screen). */
-export function scriptFor(mode: TMode): TScript | null {
-  if (mode === Mode.Flash) return flash;
-  return mode === Mode.Dilemma ? dilemma : null;
+const SCRIPTS: Record<TMode, TScript> = {
+  [Mode.Flash]: flash,
+  [Mode.Dilemma]: dilemma,
+  [Mode.Ultime]: ultime,
+};
+
+/** The storyboard that explains a mode. */
+export function scriptFor(mode: TMode): TScript {
+  return SCRIPTS[mode];
 }
 
 export const IntroView: FC = () => {
@@ -23,9 +29,9 @@ export const IntroView: FC = () => {
   // One-shot, like Difficulty's start: a second tap before the navigation lands does nothing.
   const leaving = useRef(false);
 
-  // The route guard sends a missing mode to Setup (or past the screen); this keeps the types honest.
-  const script = draft.mode ? scriptFor(draft.mode) : null;
-  if (!script) return null;
+  // The route guard sends a missing mode to Setup; this keeps the types honest.
+  if (!draft.mode) return null;
+  const script = scriptFor(draft.mode);
 
   const handleNext = () => {
     if (leaving.current) return;
