@@ -39,6 +39,16 @@ describe('ModeView', () => {
     expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ to: '/intro' }));
   });
 
+  it('the card a player reads as "❓ Dilemma" starts the secret-answer game, "⚡ Flash" the pointing game, in the same order as before', () => {
+    const view = renderWithApp(<ModeView />, { draft: { roster } });
+    const names = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+    expect(names).toEqual(['❓ Dilemma', '⚡ Flash', en['mode.ultime.name']]);
+    fireEvent.click(card('❓ Dilemma'));
+    expect(view.app.draft.get().mode).toBe('flash');
+    fireEvent.click(card('⚡ Flash'));
+    expect(view.app.draft.get().mode).toBe('dilemma');
+  });
+
   it.each([
     ['dilemma', en['mode.dilemma.name']],
     ['ultime', en['mode.ultime.name']],

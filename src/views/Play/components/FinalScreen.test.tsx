@@ -169,14 +169,14 @@ describe('FinalScreen — per-team charts', () => {
     expect(screen.getByRole('img', { name: '2 of 4 in sync, 1 close' })).toBeInTheDocument();
   });
 
-  it('Ultime shows a bar per stage: Flash, Dilemma, Rapid-fire', () => {
+  it('Ultime shows a bar per stage: Dilemma, Flash, Rapid-fire', () => {
     const history = [h('t1', 'flash', 2, 2, 0), h('t1', 'flash', 0, 2, 1), h('t1', 'dilemma', 1, 1), h('t1', 'rapid', 2, 2)];
     const { container } = mount(
       <FinalScreen game={finalState({ t1: 5 }, 2, history, 'ultime')} onRematch={noop} onNewGame={noop} />,
       'en',
     );
     const labels = [...container.querySelectorAll('.cb-stage')].map((el) => el.textContent);
-    expect(labels).toEqual(['Flash', 'Dilemma', 'Rapid-fire']);
+    expect(labels).toEqual(['Dilemma', 'Flash', 'Rapid-fire']);
   });
 
   it('solo shows this game against the best, scaled to the larger of the two', () => {

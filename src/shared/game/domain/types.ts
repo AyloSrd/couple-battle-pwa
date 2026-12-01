@@ -1,6 +1,10 @@
 import { z } from 'zod';
 
-/** Game modes. */
+/**
+ * Game modes. The ids are stable code names stored in saved data (a game in progress, solo bests,
+ * guidelines seen): never rename them. The names players read live in the strings: `flash` is
+ * shown as "Dilemme" and `dilemma` as "Flash".
+ */
 export const Mode = { Flash: 'flash', Dilemma: 'dilemma', Ultime: 'ultime' } as const;
 export type TMode = (typeof Mode)[keyof typeof Mode];
 export const ZModeSchema = z.enum(['flash', 'dilemma', 'ultime']);
