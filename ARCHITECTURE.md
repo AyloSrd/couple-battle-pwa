@@ -766,6 +766,8 @@ useEffect(() => {
 
 **Game flow:** Setup → Mode → Intro → Play. The Intro screen is step 3 of 3 and starts the game (its own `utils/useStartGame.ts` draws the deck and saves the game); picking questions reads only the type and the seen ids. The question bank's `theme` and `difficulty` fields are editorial labels the code does not read.
 
+**Mode ids:** The ids `flash`, `dilemma` and `ultime` are stable code names: they are stored in saved data (a game in progress, solo bests, guidelines seen), so they never change. The names and pictures players see live in the strings and the art files; `flash` (secret answer, the partner guesses) is shown as "Dilemme" and `dilemma` (3, 2, 1, everyone points) as "Flash".
+
 ### No anonymous functions for **event handlers** in JSX
 
 Extract a child that closes over the id, or a `makeEquipHandler(id)` factory.

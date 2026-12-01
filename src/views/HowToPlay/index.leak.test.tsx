@@ -70,7 +70,7 @@ describe('HowToPlayView — leaks', () => {
       fireEvent.keyDown(track, { key: 'End' });
       fireEvent.keyDown(track, { key: 'Home' });
       fireEvent.scroll(track);
-      fireEvent.click(screen.getByRole('button', { name: 'Dilemma' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Flash' }));
       await vi.advanceTimersByTimeAsync(2000);
     });
 

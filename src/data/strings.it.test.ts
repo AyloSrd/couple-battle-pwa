@@ -16,7 +16,7 @@ const frDict = fr as Record<string, string>;
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
 /** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (277 entries: the 24 `diff.*`, `theme.*` and `themes.*` keys are gone and `error.deckEmpty` no longer mentions themes; the `legal.privacy` link label, the 13 `howto.*` keys of the principles page and the 37 `intro.*` keys of the Intro screen are included): the app's text. */
-const SHARED_SHA256 = '8556e11931eba1a456a50ca445fc9dd4a72b977f320ea8898c71bb09e6d3b5a5';
+const SHARED_SHA256 = '0eec11d6eb3c020dedcb41d09e9a1cf47d55a049bc01e4e0a39ee55742f709f0';
 const SHARED_COUNT = 277;
 const CONTACT = 'support.couple.battle' + '@gmail.com';
 /** The app's legal text with its three differences applied, the same ones as in fr / en / es: the support address, "sito" for "app", "browser" for "iPhone". */
@@ -35,14 +35,14 @@ const SAME_AS_FR_ALLOWED: readonly string[] = [
   'count.2',
   'count.3',
   'final.mismatch',
-  'howto.flash.name',
-  'howto.flash.title',
+  'howto.dilemma.name',
+  'howto.dilemma.title',
   'intro.ultime.final',
   'mode.dilemma.dur',
+  'mode.dilemma.name',
   'mode.flash.dur',
-  'mode.flash.name',
   'mode.ultime.dur',
-  'results.stats.stage.flash',
+  'results.stats.stage.dilemma',
 ];
 const hasLetter = (value: string) => /\p{L}/u.test(value.replace(/\{\w+\}/g, ''));
 

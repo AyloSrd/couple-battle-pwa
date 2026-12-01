@@ -553,6 +553,9 @@ describe('Stage: the Ultime scene (a still picture, even when motion is allowed)
     });
     expect(within(track(container, 'stage')).getAllByText(fr['howto.flash.name'])).toHaveLength(2);
     expect(within(track(container, 'stage')).getAllByText(fr['howto.dilemma.name'])).toHaveLength(1);
+    // What the player reads: the two secret-answer rounds are called Dilemme, the pointing round Flash.
+    expect(within(track(container, 'stage')).getAllByText('Dilemme')).toHaveLength(2);
+    expect(within(track(container, 'stage')).getAllByText('Flash')).toHaveLength(1);
   });
 
   it('draws the Flash icon on rows 1 and 2, the Dilemma icon on row 3 and a crown on row 4', () => {
