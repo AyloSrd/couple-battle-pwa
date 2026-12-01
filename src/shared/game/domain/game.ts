@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ZModeSchema, ZGameDifficultySchema, ZThemeIdSchema, ZRosterSchema, THEME_IDS, type TMode } from './types';
+import { ZModeSchema, ZRosterSchema, type TMode } from './types';
 import { ZQuestionTypeSchema, type TQuestionType } from '@/shared/questions/domain/types';
 
 /** The persisted shape of a running game, `{ ctx, step }`: here (not in views/Play) so the save
@@ -128,8 +128,6 @@ export type TStepOf<K extends TStepKind> = Extract<TStep, { kind: K }>;
 const ZGameCtxSchema = z.object({
   roster: ZRosterSchema,
   mode: ZModeSchema,
-  difficulty: ZGameDifficultySchema,
-  themes: z.array(ZThemeIdSchema).max(THEME_IDS.length),
   deck: z.array(ZDeckCardSchema).max(DECK_MAX),
   scores: z.record(ZTeamIdSchema, z.number().int().nonnegative()),
   history: z.array(ZHistoryEntrySchema).max(HISTORY_MAX),
@@ -156,16 +154,16 @@ export function firstStepOf(segment: TSegment): TStep {
 }
 
 /** `deck`: the drawn questions (`drawDeck`); only `id` + `type` are kept. */
-export type TNewGameConfig = Pick<TGameCtx, 'roster' | 'mode' | 'difficulty' | 'themes'> & { deck: readonly TDeckCard[] };
+export type TNewGameConfig = Pick<TGameCtx, 'roster' | 'mode'> & { deck: readonly TDeckCard[] };
 
 /** A fresh game at its first step, every team at 0. */
 export function newGame(config: TNewGameConfig): TGame {
-  const { roster, mode, difficulty, themes } = config;
+  const { roster, mode } = config;
   const scores = Object.fromEntries(roster.map((team) => [team.teamId, 0]));
   const deck = config.deck.map(({ id, type }) => ({ id, type }));
   const [first] = planOf(mode, deck.length);
   return {
-    ctx: { roster, mode, difficulty, themes, deck, scores, history: [], seg: 0, seq: 0 },
+    ctx: { roster, mode, deck, scores, history: [], seg: 0, seq: 0 },
     step: first ? firstStepOf(first) : { kind: 'final' },
   };
 }

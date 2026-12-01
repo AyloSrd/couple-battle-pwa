@@ -3,7 +3,7 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { it as italian } from '@/data/strings.it';
-import { GameDifficulty, Mode } from '@/shared/game';
+import { Mode } from '@/shared/game';
 import { deckSizeFor, drawDeck } from '@/shared/questions';
 import type { TQuestion } from '@/shared/questions';
 import { createQuestionsJsonApi } from '@/shared/questions/api/json';
@@ -25,14 +25,14 @@ const seeded = () => {
   };
 };
 const deckOf = (questions: TQuestion[], mode: 'flash' | 'dilemma' | 'ultime', couples: number) =>
-  drawDeck(questions, { mode, difficulty: GameDifficulty.Mix, themes: [], seenIds: [], size: deckSizeFor(mode, couples) }, seeded());
+  drawDeck(questions, { mode, seenIds: [], size: deckSizeFor(mode, couples) }, seeded());
 const textOf = (q: TQuestion) => (q.type === 'choice' ? q.question : q.you);
 
 describe('Italian: a game can start from the real bank', () => {
   it('the Italian bank file parses with the question schema, lines up with the loader, and is not a copy of FR', () => {
     const raw = JSON.parse(readFileSync(path.join(__dirname, '../../data/questions.it.json'), 'utf8')) as unknown[];
     expect(ZQuestionSchema.array().parse(raw)).toHaveLength(bank().length);
-    expect(bank()).toHaveLength(1195);
+    expect(bank()).toHaveLength(1175);
     expect(bank().map((q) => textOf(q))).not.toEqual(createQuestionsJsonApi().list({ lang: 'fr' }).map((q) => textOf(q)));
   });
 
@@ -57,10 +57,12 @@ describe('Italian: a game can start from the real bank', () => {
     }
   });
 
-  it('Italian questions can be drawn in every difficulty (the draw is never short)', () => {
-    for (const difficulty of [GameDifficulty.Easy, GameDifficulty.Medium, GameDifficulty.Hard, GameDifficulty.Mix]) {
-      const deck = drawDeck(bank(), { mode: Mode.Flash, difficulty, themes: [], seenIds: [], size: deckSizeFor(Mode.Flash, 2) }, seeded());
-      expect({ difficulty, length: deck.length }).toEqual({ difficulty, length: deckSizeFor(Mode.Flash, 2) });
+  it('Italian questions can be drawn in every mode and for 1 to 4 couples (the draw is never short)', () => {
+    for (const mode of [Mode.Flash, Mode.Dilemma, Mode.Ultime]) {
+      for (const couples of [1, 2, 3, 4]) {
+        const deck = drawDeck(bank(), { mode, seenIds: [], size: deckSizeFor(mode, couples) }, seeded());
+        expect({ mode, couples, length: deck.length }).toEqual({ mode, couples, length: deckSizeFor(mode, couples) });
+      }
     }
   });
 });

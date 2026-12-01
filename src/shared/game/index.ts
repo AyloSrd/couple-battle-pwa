@@ -1,11 +1,7 @@
 export {
   Mode,
-  GameDifficulty,
-  THEME_IDS,
   AVATAR_IDS,
   type TMode,
-  type TGameDifficulty,
-  type TThemeId,
   type TAvatarId,
   type TTeam,
   type TRoster,

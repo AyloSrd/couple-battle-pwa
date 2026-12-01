@@ -9,8 +9,6 @@ const NOW = Date.UTC(2026, 10, 5, 20, 0, 0);
 const game = newGame({
   roster: [{ teamId: 't1', avatarId: 'otters', players: ['A', 'B'] }],
   mode: 'dilemma',
-  difficulty: 'mix',
-  themes: [],
   deck: [{ id: 1, type: 'who_of_two' }],
 });
 const newer = JSON.stringify({ v: 99, savedAt: NOW, data: {} });

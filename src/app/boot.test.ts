@@ -11,7 +11,7 @@ import { boot } from './boot';
 import { createContainer } from './container';
 
 const roster = [{ teamId: 't1', avatarId: 'otters' as const, players: ['A', 'B'] as [string, string] }];
-const gameWith = (id: number) => newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: [{ id, type: 'who_of_two' }] });
+const gameWith = (id: number) => newGame({ roster, mode: 'dilemma', deck: [{ id, type: 'who_of_two' }] });
 
 describe('createContainer', () => {
   it('builds the two data ports and reads nothing (C8: no side effect in the factory)', () => {
@@ -43,7 +43,7 @@ describe('boot', () => {
   });
 
   const containerOver = (storage = createMemoryStorage(), ids = [7]) => ({
-    questionsApi: createQuestionsMemoryApi(ids.map((id) => ({ id, theme: 'childhood' as const, difficulty: 'easy' as const, type: 'who_of_two' as const, you: 'q', name: 'q' }))),
+    questionsApi: createQuestionsMemoryApi(ids.map((id) => ({ id, type: 'who_of_two' as const, you: 'q', name: 'q' }))),
     saveApi: createSaveMemoryApi(storage),
   });
 

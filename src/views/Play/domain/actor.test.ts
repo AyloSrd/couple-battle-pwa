@@ -11,7 +11,7 @@ const solo: TRoster = [roster[0]!];
 
 /** Every step kind, for a given roster; Flash steps sit in Flash round `round` (seg 0 | 1). */
 function games(r: TRoster, round: 0 | 1, couple: number): TGame[] {
-  const { ctx } = newGame({ roster: r, mode: 'ultime', difficulty: 'mix', themes: [], deck: [] });
+  const { ctx } = newGame({ roster: r, mode: 'ultime', deck: [] });
   const secrets = {};
   const g = (step: TStep, seg: number): TGame => ({ ctx: { ...ctx, seg }, step });
   return [

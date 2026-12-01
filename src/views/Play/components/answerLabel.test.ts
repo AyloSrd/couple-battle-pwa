@@ -17,7 +17,7 @@ const tEn = tIn(en as Record<string, string>);
 const tFr = tIn(fr as Record<string, string>);
 const team = testRoster[0];
 
-const choiceEn: TQuestion = { id: 2, theme: 'homeDaily', difficulty: 'easy', type: 'choice', question: 'The door slams. First reflex?', options: ['Check my pockets', 'Call at once', 'Ring the neighbours'] };
+const choiceEn: TQuestion = { id: 2, type: 'choice', question: 'The door slams. First reflex?', options: ['Check my pockets', 'Call at once', 'Ring the neighbours'] };
 const choiceFr: TQuestion = { ...choiceEn, question: 'La porte claque. Premier réflexe ?', options: ['Je fouille mes poches', "J'appelle tout de suite", 'Je sonne chez les voisins'] } as TQuestion;
 
 describe('answerLabel', () => {

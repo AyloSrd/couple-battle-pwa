@@ -42,7 +42,7 @@ describe('SecretAnswers — the badge changed nothing about answering', () => {
     const base = gameAt('secret');
     return {
       game: { ...base, ctx: { ...base.ctx, deck: [{ id: 1, type }] } },
-      question: { id: 1, theme: 'childhood' as const, difficulty: 'easy' as const, type, you: 'Q?', name: 'Q de {name}?' },
+      question: { id: 1, type, you: 'Q?', name: 'Q de {name}?' },
     };
   };
 

@@ -4136,22 +4136,6 @@
   "name": "{name} ha mai fatto finta di dormire per evitare un lavoro di casa?"
  },
  {
-  "id": 518,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Qual è il tuo tipo di bacio preferito?",
-  "name": "Qual è il tipo di bacio preferito di {name}?"
- },
- {
-  "id": 519,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Coccole o baci?",
-  "name": "Per {name}: coccole o baci?"
- },
- {
   "id": 520,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4192,14 +4176,6 @@
   "name": "Qual è la tecnica di corteggiamento inconfondibile di {name}?"
  },
  {
-  "id": 525,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Dove è stato il vostro primissimo bacio?",
-  "name": "Dove è stato il primissimo bacio di {name} con il suo partner?"
- },
- {
   "id": 526,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4214,14 +4190,6 @@
   "type": "open",
   "you": "Quale emoji sfoderi per flirtare via messaggio?",
   "name": "Quale emoji sfodera {name} per flirtare via messaggio?"
- },
- {
-  "id": 528,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Dove ami ricevere i baci, esattamente?",
-  "name": "Dove ama ricevere i baci {name}, esattamente?"
  },
  {
   "id": 529,
@@ -4254,14 +4222,6 @@
   "type": "open",
   "you": "Quale profumo sul tuo partner ti fa impazzire un po'?",
   "name": "Quale profumo sul suo partner fa impazzire un po' {name}?"
- },
- {
-  "id": 533,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Quand'è stato il tuo ultimo messaggio un po' birichino?",
-  "name": "Quand'è stato l'ultimo messaggio un po' birichino di {name}?"
  },
  {
   "id": 534,
@@ -4304,14 +4264,6 @@
   "name": "Chi di voi due reclama più coccole?"
  },
  {
-  "id": 539,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "who_of_two",
-  "you": "Chi di voi due pensa di baciare meglio?",
-  "name": "Chi di voi due pensa di baciare meglio?"
- },
- {
   "id": 540,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4342,22 +4294,6 @@
   "type": "this_or_that",
   "you": "Mano nella mano o braccio sulle spalle?",
   "name": "Per {name}: mano nella mano o braccio sulle spalle?"
- },
- {
-  "id": 544,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Bacio sulla fronte o bacio sul collo?",
-  "name": "Per {name}: bacio sulla fronte o bacio sul collo?"
- },
- {
-  "id": 545,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "yes_no",
-  "you": "Ti piace baciarti in pubblico?",
-  "name": "A {name} piace baciarsi in pubblico?"
  },
  {
   "id": 546,
@@ -4406,22 +4342,6 @@
   "type": "open",
   "you": "Quale gesto ti fa sciogliere subito?",
   "name": "Quale gesto fa sciogliere subito {name}?"
- },
- {
-  "id": 552,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "Che cosa ti fa sentire irresistibile?",
-  "name": "Che cosa fa sentire irresistibile {name}?"
- },
- {
-  "id": 553,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "Qual è la cosa che ti accende di più?",
-  "name": "Qual è la cosa che accende di più {name}?"
  },
  {
   "id": 554,
@@ -4496,14 +4416,6 @@
   "name": "Quand'è stata l'ultima volta che {name} ha fatto sfoggio del suo partner davanti agli amici?"
  },
  {
-  "id": 563,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "Qual è la cosa più sexy che il tuo partner fa senza accorgersene, secondo te?",
-  "name": "Qual è la cosa più sexy che il suo partner fa senza accorgersene, secondo {name}?"
- },
- {
   "id": 564,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4552,14 +4464,6 @@
   "name": "Chi di voi due chiede scusa per primo dopo un litigio?"
  },
  {
-  "id": 570,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "who_of_two",
-  "you": "Chi di voi due resisterebbe più a lungo senza baci?",
-  "name": "Chi di voi due resisterebbe più a lungo senza baci?"
- },
- {
   "id": 571,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4582,14 +4486,6 @@
   "type": "this_or_that",
   "you": "Cena a lume di candela o pizza a letto?",
   "name": "Per {name}: cena a lume di candela o pizza a letto?"
- },
- {
-  "id": 574,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "this_or_that",
-  "you": "Lento in cucina o baci sul divano?",
-  "name": "Per {name}: lento in cucina o baci sul divano?"
  },
  {
   "id": 575,
@@ -4638,14 +4534,6 @@
   "type": "open",
   "you": "Qual è la cosa più preziosa della vostra coppia, secondo te?",
   "name": "Qual è la cosa più preziosa della sua coppia, secondo {name}?"
- },
- {
-  "id": 581,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "Che cosa rende così speciali i vostri momenti intimi, per te?",
-  "name": "Che cosa rende così speciali i loro momenti intimi, per {name}?"
  },
  {
   "id": 582,
@@ -4702,14 +4590,6 @@
   "type": "open",
   "you": "Quale canzone ti fa pensare al tuo partner senza che lo sappia?",
   "name": "Quale canzone fa pensare al suo partner {name} senza che lo sappia?"
- },
- {
-  "id": 589,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "Qual è il posto più audace in cui avresti il coraggio di baciare il tuo partner?",
-  "name": "Qual è il posto più audace in cui {name} avrebbe il coraggio di baciare il suo partner?"
  },
  {
   "id": 590,
@@ -4792,14 +4672,6 @@
   "name": "Chi di voi due se la caverebbe peggio a rimorchiare una persona sconosciuta?"
  },
  {
-  "id": 600,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "who_of_two",
-  "you": "Chi di voi due proporrebbe per primo una serata di giochi birichini?",
-  "name": "Chi di voi due proporrebbe per primo una serata di giochi birichini?"
- },
- {
   "id": 601,
   "theme": "loveIntimacy",
   "difficulty": "hard",
@@ -4814,14 +4686,6 @@
   "type": "this_or_that",
   "you": "Matrimonio a sorpresa a Las Vegas o grande matrimonio con tutti?",
   "name": "Per {name}: matrimonio a sorpresa a Las Vegas o grande matrimonio con tutti?"
- },
- {
-  "id": 603,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "yes_no",
-  "you": "Baceresti il tuo partner davanti a una kiss cam gigante?",
-  "name": "{name} bacerebbe il suo partner davanti a una kiss cam gigante?"
  },
  {
   "id": 604,
@@ -9716,18 +9580,6 @@
   ]
  },
  {
-  "id": 1189,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "State per baciarvi e vi scontrate con il naso. Che fai subito dopo?",
-  "options": [
-   "Mi tiro indietro e dico «Secondo ciak». Le papere restano tra noi.",
-   "Do un bacio sul naso. È il primo passo per riparare il danno.",
-   "Mi fermo per ridere. Il bacio riprende dopo l'intervallo."
-  ]
- },
- {
   "id": 1190,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -9737,18 +9589,6 @@
    "Cerco il primo complimento. Voglio vedere se me l'aspettavo.",
    "Cerco il primo invito a uscire. Quanti giorni sono passati prima di quell'incontro?",
    "Torno alla prima battuta. Voglio scoprire se fa ancora ridere."
-  ]
- },
- {
-  "id": 1191,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "Tornate da una bellissima serata. In ascensore avete ancora trenta secondi. Che fai?",
-  "options": [
-   "Riprendo il ritornello che cantavamo tornando. Anche se non so le parole.",
-   "Do un bacio prima che borse e scarpe prendano il sopravvento.",
-   "Propongo un selfie. La luce dell'ascensore è il nostro filtro personale."
   ]
  },
  {
@@ -9785,18 +9625,6 @@
    "Racconto com'è nato. Comincia con «Ti ricordi quel cornetto?».",
    "Chiedo se anch'io ho un soprannome segreto. Ora tocca a me scoprirlo.",
    "Lo rivendico e comincio a dirlo ad alta voce. Ormai tanto vale goderselo."
-  ]
- },
- {
-  "id": 1195,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "choice",
-  "question": "La tua metà ti chiede quando volevi un bacio e non hai osato dirlo. Quale momento scegli?",
-  "options": [
-   "Scelgo la sera in cui abbiamo parlato sulla porta per venti minuti in più.",
-   "Scelgo la risata in cucina, quando la cena ha cominciato a bruciare.",
-   "Scelgo il viaggio in cui hai dormito sulla mia spalla prima dell'ultima fermata."
   ]
  }
 ]

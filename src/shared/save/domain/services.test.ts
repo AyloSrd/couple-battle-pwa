@@ -14,7 +14,7 @@ const deck = [
 
 /** A finished game (`final`) with the given scores. */
 function finalGame(roster: TRoster, scores: Record<string, number>, mode: 'dilemma' | 'flash' = 'dilemma'): TGame {
-  const game = newGame({ roster, mode, difficulty: 'mix', themes: [], deck });
+  const game = newGame({ roster, mode, deck });
   return { ctx: { ...game.ctx, scores }, step: { kind: 'final' } };
 }
 
@@ -41,7 +41,7 @@ describe('isGameStale', () => {
 });
 
 describe('recoveryOf', () => {
-  const running = newGame({ roster: solo, mode: 'dilemma', difficulty: 'mix', themes: [], deck });
+  const running = newGame({ roster: solo, mode: 'dilemma', deck });
   const opts = { now, hasQuestion: (id: number) => id !== 404 };
 
   it('a final game is replayed first, even when old', () => {

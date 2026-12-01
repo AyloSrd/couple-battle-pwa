@@ -1,7 +1,7 @@
 import type { TRoster, TMode } from '@/shared/game/domain/types';
 
 /**
- * The new-game selection carried across Setup → Mode → Difficulty, memory only (never
+ * The new-game selection carried across Setup → Mode → Intro, memory only (never
  * persisted). Setup seeds its wizard from `roster`, so Back from Mode keeps every name; Rematch
  * fills it from the finished game.
  */

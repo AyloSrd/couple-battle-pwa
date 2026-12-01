@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { THEME_IDS } from '@/shared/game/domain/types';
 import type { TGame, TStepKind } from '@/shared/game/domain/game';
 import { GOLDEN_CASES } from '@/test/goldenTrace';
 import { playScripted } from '@/test/scriptedGames';
@@ -15,8 +14,6 @@ const validGame: TGame = {
   ctx: {
     roster: [{ teamId: 't1', avatarId: 'otters', players: ['Ana', 'Bob'] }],
     mode: 'flash',
-    difficulty: 'mix',
-    themes: [...THEME_IDS],
     deck: [{ id: 12, type: 'open' }],
     scores: { t1: 0 },
     history: [],
@@ -78,8 +75,17 @@ describe('decode — what boot reads', () => {
     expect(decodeGame(legacy)).toBe('invalid');
   });
 
-  it('game: a normal game (every theme selected) decodes', () => {
+  it('game: a normal game decodes', () => {
     expect(decodeGame(validGame)).toBe('ok');
+  });
+
+  it('game: a game saved before the difficulty step went away (difficulty and themes still in it) decodes, without those two keys', () => {
+    const saved = withCtx({ difficulty: 'hard', themes: ['travel', 'loveIntimacy'] });
+    const decoded = decode('game', envelope(saved));
+    expect(decoded).toEqual({ kind: 'ok', data: validGame, savedAt: NOW });
+    if (decoded.kind !== 'ok') return;
+    expect('difficulty' in (decoded.data as TGame).ctx).toBe(false);
+    expect('themes' in (decoded.data as TGame).ctx).toBe(false);
   });
 
   const card = (id: number) => ({ id, type: 'who_of_two' as const });
@@ -94,7 +100,6 @@ describe('decode — what boot reads', () => {
     ['a teamId outside t1..t4', withCtx({ roster: [{ teamId: 'x1', avatarId: 'otters', players: ['A', 'B'] }], scores: {} })],
     ['a 17-char player name', withCtx({ roster: [{ teamId: 't1', avatarId: 'otters', players: ['A'.repeat(17), 'B'] }] })],
     ['a blank player name', withCtx({ roster: [{ teamId: 't1', avatarId: 'otters', players: ['   ', 'B'] }] })],
-    ['more themes than exist', withCtx({ themes: [...THEME_IDS, THEME_IDS[0]] })],
     ['a 65-card deck', withCtx({ deck: Array.from({ length: 65 }, (_, i) => card(i + 1)) })],
     ['a card of an unknown type', withCtx({ deck: [{ id: 1, type: 'essay' }] })],
     ['a score keyed by a non-team id (t5)', withCtx({ scores: { t1: 0, t5: 1 } })],

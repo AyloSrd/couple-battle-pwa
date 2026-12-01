@@ -26,8 +26,6 @@ function finalState(
     ctx: {
       roster: roster.slice(0, teams).map((r) => ({ ...r, players: [...r.players] as [string, string] })),
       mode,
-      difficulty: 'easy',
-      themes: [],
       deck: [],
       scores,
       history,

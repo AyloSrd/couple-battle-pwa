@@ -16,7 +16,7 @@ const play = (game: TGame, ...events: TGameEventBody[]): TGame => events.reduce(
 
 /** A Flash game whose four cards (ids 1..4) have the given types. */
 const flash = (types: TQuestionType[], roster: TRoster = solo): TGame =>
-  newGame({ roster, mode: 'flash', difficulty: 'mix', themes: [], deck: types.map((type, i): TDeckCard => ({ id: i + 1, type })) });
+  newGame({ roster, mode: 'flash', deck: types.map((type, i): TDeckCard => ({ id: i + 1, type })) });
 
 /** Solo, slot 0 is a choice card: at its Secret screen. */
 const atSecret = () => play(flash(['choice', 'open', 'open', 'open']), NEXT);
@@ -38,7 +38,7 @@ describe('choice tokens', () => {
 });
 
 describe('questionText: a choice reads the same for both screens', () => {
-  const q: TQuestion = { id: 9, theme: 'homeDaily', difficulty: 'easy', type: 'choice', question: 'La porte claque. Ton réflexe ?', options: ['A', 'B', 'C'] };
+  const q: TQuestion = { id: 9, type: 'choice', question: 'La porte claque. Ton réflexe ?', options: ['A', 'B', 'C'] };
 
   it('returns question.question for you and for name, whoever answered', () => {
     expect(questionText(q, 'you')).toBe('La porte claque. Ton réflexe ?');
@@ -52,7 +52,7 @@ describe('questionText: a choice reads the same for both screens', () => {
   });
 
   it('the other types are unchanged', () => {
-    const open: TQuestion = { id: 1, theme: 'travel', difficulty: 'easy', type: 'open', you: 'ton truc ?', name: 'le truc de {name} ?' };
+    const open: TQuestion = { id: 1, type: 'open', you: 'ton truc ?', name: 'le truc de {name} ?' };
     expect(questionText(open, 'you')).toBe('ton truc ?');
     expect(questionText(open, 'name', 'Noa')).toBe('le truc de Noa ?');
     expect(questionText(undefined, 'you')).toBe('');

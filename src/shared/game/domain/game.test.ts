@@ -44,27 +44,44 @@ describe('planOf', () => {
 
 describe('newGame', () => {
   it('starts every team at zero, segment 0, seq 0, empty history', () => {
-    const g = newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: ['travel'], deck: cards(10) });
-    expect(g.ctx).toMatchObject({ scores: { t1: 0, t2: 0 }, seg: 0, seq: 0, history: [], themes: ['travel'], difficulty: 'mix' });
+    const g = newGame({ roster, mode: 'dilemma', deck: cards(10) });
+    expect(g.ctx).toMatchObject({ scores: { t1: 0, t2: 0 }, seg: 0, seq: 0, history: [] });
     expect(ZGameSchema.parse(g)).toEqual(g);
   });
 
+  it('has no difficulty and no themes in its context', () => {
+    const g = newGame({ roster, mode: 'dilemma', deck: cards(10) });
+    expect(Object.keys(g.ctx).sort()).toEqual(['deck', 'history', 'mode', 'roster', 'scores', 'seg', 'seq']);
+    expect('difficulty' in g.ctx).toBe(false);
+    expect('themes' in g.ctx).toBe(false);
+  });
+
+  it('a stored game that still carries difficulty and themes parses, and the parsed context has neither', () => {
+    const g = newGame({ roster, mode: 'dilemma', deck: cards(10) });
+    const stored = { ...g, ctx: { ...g.ctx, difficulty: 'hard', themes: ['travel', 'money'] } };
+    const parsed = ZGameSchema.parse(stored);
+    expect(parsed).toEqual(g);
+    expect('difficulty' in parsed.ctx).toBe(false);
+    expect('themes' in parsed.ctx).toBe(false);
+    expect(isGameConsistent(parsed)).toBe(true);
+  });
+
   it('opens each mode on its first segment step', () => {
-    const open = (mode: 'flash' | 'dilemma' | 'ultime') => newGame({ roster, mode, difficulty: 'mix', themes: [], deck: cards(19) }).step;
+    const open = (mode: 'flash' | 'dilemma' | 'ultime') => newGame({ roster, mode, deck: cards(19) }).step;
     expect(open('dilemma')).toEqual({ kind: 'ask', q: 0 });
     expect(open('flash')).toEqual({ kind: 'gate', side: 'answerers', secrets: {} });
     expect(open('ultime')).toEqual({ kind: 'gate', side: 'answerers', secrets: {} });
   });
 
   it('keeps only id + type of each drawn card (the deck is language-free)', () => {
-    const drawn: TQuestion[] = [{ id: 7, theme: 'travel', difficulty: 'easy', type: 'yes_no', you: 'Tu… ?', name: '{name}… ?' }];
-    const g = newGame({ roster, mode: 'flash', difficulty: 'mix', themes: [], deck: drawn });
+    const drawn: TQuestion[] = [{ id: 7, type: 'yes_no', you: 'Tu… ?', name: '{name}… ?' }];
+    const g = newGame({ roster, mode: 'flash', deck: drawn });
     expect(g.ctx.deck).toEqual([{ id: 7, type: 'yes_no' }]);
   });
 });
 
 describe('isGameConsistent', () => {
-  const ultime = newGame({ roster, mode: 'ultime', difficulty: 'mix', themes: [], deck: cards(19) });
+  const ultime = newGame({ roster, mode: 'ultime', deck: cards(19) });
   const at = (step: TStep, seg = 0, game: TGame = ultime): TGame => ({ ctx: { ...game.ctx, seg }, step });
 
   it('accepts real steps of every segment', () => {
@@ -89,7 +106,7 @@ describe('isGameConsistent', () => {
     expect(isGameConsistent(at({ kind: 'guess', q: 2, couple: 0, secrets: {} }))).toBe(false); // Flash: 2 per round
     expect(isGameConsistent(at({ kind: 'ask', q: 5 }, 2))).toBe(false); // Ultime Dilemma: 5
     expect(isGameConsistent(at({ kind: 'rapidAsk', q: 5, couple: 0 }, 3))).toBe(false); // 5 per couple
-    const dilemma = newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: cards(3) });
+    const dilemma = newGame({ roster, mode: 'dilemma', deck: cards(3) });
     expect(isGameConsistent(at({ kind: 'ask', q: 3 }, 0, dilemma))).toBe(false);
     expect(isGameConsistent(at({ kind: 'scoreboard', resumeQ: 3 }, 0, dilemma))).toBe(false);
     expect(isGameConsistent(at({ kind: 'scoreboard', resumeQ: 1 }, 0, dilemma))).toBe(true);
@@ -100,7 +117,7 @@ describe('isGameConsistent', () => {
     expect(isGameConsistent(at({ kind: 'gate', side: 'guessers', secrets: {} }, 2))).toBe(false); // Dilemma seg
     expect(isGameConsistent(at({ kind: 'ask', q: 0 }, 3))).toBe(false); // rapid seg
     expect(isGameConsistent(at({ kind: 'scoreboard', resumeQ: 1 }, 1))).toBe(false); // resume outside Dilemma
-    const flash = newGame({ roster, mode: 'flash', difficulty: 'mix', themes: [], deck: cards(4) });
+    const flash = newGame({ roster, mode: 'flash', deck: cards(4) });
     expect(segmentOf({ ...flash.ctx, seg: 2 })).toBeUndefined();
     expect(isGameConsistent(at({ kind: 'scoreboard' }, 2, flash))).toBe(false);
   });

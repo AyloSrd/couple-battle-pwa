@@ -5,7 +5,7 @@ import { deckSizeFor } from '@/shared/questions/domain/services';
 import { GOLDEN_CASES } from '@/test/goldenTrace';
 import { playScripted, startOf } from '@/test/scriptedGames';
 import { bootTestSave, expectSynced, seedStorage } from '@/test/expectSynced';
-import { encode } from '../domain/codec';
+import { SAVE_VERSION, encode } from '../domain/codec';
 import { GAME_MAX_AGE_MS } from '../domain/services';
 import { defaultProfile } from '../domain/types';
 import { STORAGE_KEYS } from '../api/localStorage';
@@ -15,7 +15,7 @@ import { createSaveStore } from './store';
 
 const roster = [{ teamId: 't1', avatarId: 'otters' as const, players: ['Ana', 'Bo'] as [string, string] }];
 const dilemma = (ids = [7]) =>
-  newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: ids.map((id) => ({ id, type: 'who_of_two' as const })) });
+  newGame({ roster, mode: 'dilemma', deck: ids.map((id) => ({ id, type: 'who_of_two' as const })) });
 const step = (game: TGame, body: TGameEventBody) => reduce(game, { ...body, seq: game.ctx.seq });
 /** Drive a one-card solo Dilemma to final: ask → resolve → final. */
 const toFinal = (game: TGame) => step(step(game, { type: 'next' }), { type: 'verdict', v: 'exact' });
@@ -211,6 +211,18 @@ describe('save store — recover (boot)', () => {
     store.recover(() => true, now);
     expect(store.get().game).toEqual(game);
     expect(setItem).not.toHaveBeenCalled();
+    expectSynced(store, api);
+  });
+
+  it('resumes a game saved before the difficulty step went away (difficulty and themes still in it), without those keys', () => {
+    const game = step(dilemma(), { type: 'next' });
+    const legacy = { ...game, ctx: { ...game.ctx, difficulty: 'hard', themes: ['travel', 'money'] } };
+    const raw = { [STORAGE_KEYS.game]: JSON.stringify({ v: SAVE_VERSION.game, savedAt: now, data: legacy }) };
+    const { store, api } = bootTestSave({ raw });
+    expect(store.get()).toMatchObject({ issues: [] });
+    expect(store.get().game).toEqual(game);
+    expect('difficulty' in store.get().game!.ctx).toBe(false);
+    expect('themes' in store.get().game!.ctx).toBe(false);
     expectSynced(store, api);
   });
 

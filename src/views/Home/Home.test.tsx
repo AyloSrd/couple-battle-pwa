@@ -13,7 +13,7 @@ const navigate = vi.fn();
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => navigate }));
 
 const roster = [{ teamId: 't1', avatarId: 'otters' as const, players: ['A', 'B'] as [string, string] }];
-const running = newGame({ roster, mode: 'dilemma', difficulty: 'mix', themes: [], deck: [{ id: 1, type: 'who_of_two' }] });
+const running = newGame({ roster, mode: 'dilemma', deck: [{ id: 1, type: 'who_of_two' }] });
 
 function mount(app: TTestApp = createTestApp()) {
   render(

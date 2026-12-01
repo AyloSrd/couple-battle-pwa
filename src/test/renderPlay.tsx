@@ -9,7 +9,7 @@ export const soloRoster: TRoster = [{ teamId: 't1', avatarId: 'otters', players:
 
 /** `/play` on the real router and the real save store: a new game over `deck` (the bank is `deck` too) unless the app already holds one. */
 export function mountPlay(mode: TMode, deck: TQuestion[], app: TTestApp = createTestApp({ questions: deck })) {
-  if (!app.store.get().game) app.store.startGame(newGame({ roster: soloRoster, mode, difficulty: 'mix', themes: [], deck }));
+  if (!app.store.get().game) app.store.startGame(newGame({ roster: soloRoster, mode, deck }));
   const root = createRootRoute({
     component: () => (
       <TestProviders app={app}>

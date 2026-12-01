@@ -3,7 +3,8 @@ import { QuestionType, ZQuestionSchema, ZQuestionTypeSchema } from './types';
 
 /** The question schema: four classic types share `you` / `name`; `choice` is its own shape (one `question`, exactly 3 `options`). */
 
-const base = { id: 1136, theme: 'homeDaily', difficulty: 'easy' };
+const base = { id: 1136 };
+const labels = { theme: 'homeDaily', difficulty: 'easy' };
 const classic = { ...base, type: 'open', you: 'ton petit-déj ?', name: 'le petit-déj de {name} ?' };
 const choice = { ...base, type: 'choice', question: 'La porte claque. Ton premier réflexe ?', options: ['A', 'B', 'C'] };
 const ok = (row: unknown) => ZQuestionSchema.safeParse(row).success;
@@ -15,7 +16,7 @@ describe('QuestionType', () => {
   });
 });
 
-describe('ZQuestionSchema: the four classic types keep { id, theme, difficulty, type, you, name }', () => {
+describe('ZQuestionSchema: the four classic types keep { id, type, you, name }', () => {
   it.each(['open', 'this_or_that', 'yes_no', 'who_of_two'])('%s parses', (type) => {
     expect(ok({ ...classic, type })).toBe(true);
   });
@@ -30,8 +31,31 @@ describe('ZQuestionSchema: the four classic types keep { id, theme, difficulty, 
   });
 });
 
+describe('ZQuestionSchema: the editorial labels', () => {
+  it.each([
+    ['a classic row', classic],
+    ['a choice row', choice],
+  ])('%s parses with or without theme / difficulty, and the parsed question has neither key', (_label, row) => {
+    for (const input of [row, { ...row, ...labels }, { ...row, theme: 'homeDaily' }, { ...row, difficulty: 'hard' }]) {
+      const parsed = ZQuestionSchema.parse(input) as Record<string, unknown>;
+      expect(parsed).toEqual(row);
+      expect('theme' in parsed).toBe(false);
+      expect('difficulty' in parsed).toBe(false);
+    }
+  });
+
+  it('does not read them: any value passes, since they are dropped', () => {
+    expect(ok({ ...classic, theme: 'nope', difficulty: 'extreme' })).toBe(true);
+    expect(ok({ ...choice, theme: 3, difficulty: null })).toBe(true);
+  });
+
+  it('still needs a positive integer id', () => {
+    for (const id of [0, -1, 1.5, '7', undefined]) expect(ok({ ...classic, id })).toBe(false);
+  });
+});
+
 describe('ZQuestionSchema: a choice row', () => {
-  it('parses { id, theme, difficulty, type, question, options }', () => {
+  it('parses { id, type, question, options }', () => {
     const parsed = ZQuestionSchema.parse(choice);
     expect(parsed).toEqual(choice);
   });

@@ -35,7 +35,7 @@ const closed = <K extends 'secret' | 'guess'>(kind: K, truth?: string) => {
   const game = { ...base, ctx: { ...base.ctx, deck: [{ id: 1, type: 'yes_no' as const }] } };
   return truth === undefined ? game : { ...game, step: { ...game.step, secrets: { [answerKey('t1', 1)]: truth } } };
 };
-const yesNo = { id: 1, theme: 'childhood' as const, difficulty: 'easy' as const, type: 'yes_no' as const, you: 'Q?', name: 'Q {name}?' };
+const yesNo = { id: 1, type: 'yes_no' as const, you: 'Q?', name: 'Q {name}?' };
 
 // Each tap plays exactly one sound — the button's own (kit `sfx`) or the one the handler picks.
 describe('Play buttons: one sound per tap, the same as before the kit played them', () => {

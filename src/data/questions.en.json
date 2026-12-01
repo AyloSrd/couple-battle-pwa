@@ -4136,22 +4136,6 @@
   "name": "Has {name} ever pretended to be asleep to dodge a chore?"
  },
  {
-  "id": 518,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "What's your favorite kind of kiss?",
-  "name": "What's {name}'s favorite kind of kiss?"
- },
- {
-  "id": 519,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Cuddles or kisses?",
-  "name": "For {name}: cuddles or kisses?"
- },
- {
   "id": 520,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4192,14 +4176,6 @@
   "name": "What's {name}'s signature flirting move?"
  },
  {
-  "id": 525,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Where did your very first kiss happen?",
-  "name": "Where did the very first kiss between {name} and their partner happen?"
- },
- {
   "id": 526,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4214,14 +4190,6 @@
   "type": "open",
   "you": "Which emoji do you use to flirt over text?",
   "name": "Which emoji does {name} use to flirt over text?"
- },
- {
-  "id": 528,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "Where do you love getting kissed most?",
-  "name": "Where does {name} love getting kissed most?"
  },
  {
   "id": 529,
@@ -4254,14 +4222,6 @@
   "type": "open",
   "you": "Which scent on your partner drives you a little crazy?",
   "name": "Which scent on their partner drives {name} a little crazy?"
- },
- {
-  "id": 533,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "open",
-  "you": "When did you last send a flirty text?",
-  "name": "When did {name} last send a flirty text?"
  },
  {
   "id": 534,
@@ -4304,14 +4264,6 @@
   "name": "Who of the two demands more cuddles?"
  },
  {
-  "id": 539,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "who_of_two",
-  "you": "Who of the two is the better kisser, according to them?",
-  "name": "Who of the two is the better kisser, according to them?"
- },
- {
   "id": 540,
   "theme": "loveIntimacy",
   "difficulty": "easy",
@@ -4342,22 +4294,6 @@
   "type": "this_or_that",
   "you": "Holding hands or arm around the shoulder?",
   "name": "For {name}: holding hands or arm around the shoulder?"
- },
- {
-  "id": 544,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "this_or_that",
-  "you": "Forehead kiss or neck kiss?",
-  "name": "For {name}: forehead kiss or neck kiss?"
- },
- {
-  "id": 545,
-  "theme": "loveIntimacy",
-  "difficulty": "easy",
-  "type": "yes_no",
-  "you": "Do you like kissing in public?",
-  "name": "Does {name} like kissing in public?"
  },
  {
   "id": 546,
@@ -4406,22 +4342,6 @@
   "type": "open",
   "you": "What gesture instantly melts you?",
   "name": "What gesture instantly melts {name}?"
- },
- {
-  "id": 552,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "What makes you feel desired?",
-  "name": "What makes {name} feel desired?"
- },
- {
-  "id": 553,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "What's your number one turn-on?",
-  "name": "What's {name}'s number one turn-on?"
  },
  {
   "id": 554,
@@ -4496,14 +4416,6 @@
   "name": "When did {name} last brag about their partner to their friends?"
  },
  {
-  "id": 563,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "open",
-  "you": "What's the sexiest thing your partner does without realizing it, according to you?",
-  "name": "What's the sexiest thing their partner does without realizing it, according to {name}?"
- },
- {
   "id": 564,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4552,14 +4464,6 @@
   "name": "Who of the two apologizes first after a fight?"
  },
  {
-  "id": 570,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "who_of_two",
-  "you": "Who of the two would last longer without kisses?",
-  "name": "Who of the two would last longer without kisses?"
- },
- {
   "id": 571,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -4582,14 +4486,6 @@
   "type": "this_or_that",
   "you": "Candlelit dinner or pizza in bed?",
   "name": "For {name}: candlelit dinner or pizza in bed?"
- },
- {
-  "id": 574,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "this_or_that",
-  "you": "Slow dancing in the kitchen or making out on the couch?",
-  "name": "For {name}: slow dancing in the kitchen or making out on the couch?"
  },
  {
   "id": 575,
@@ -4638,14 +4534,6 @@
   "type": "open",
   "you": "What do you value most in your relationship?",
   "name": "What does {name} value most in their relationship?"
- },
- {
-  "id": 581,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "What makes intimacy feel special to you?",
-  "name": "What makes intimacy feel special to {name}?"
  },
  {
   "id": 582,
@@ -4702,14 +4590,6 @@
   "type": "open",
   "you": "What song makes you think of your partner without them knowing?",
   "name": "What song makes {name} think of their partner without them knowing?"
- },
- {
-  "id": 589,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "open",
-  "you": "What's the most daring place you'd dare to kiss your partner?",
-  "name": "What's the most daring place {name} would dare to kiss their partner?"
  },
  {
   "id": 590,
@@ -4792,14 +4672,6 @@
   "name": "Who of the two would be worse at flirting with a stranger?"
  },
  {
-  "id": 600,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "who_of_two",
-  "you": "Who of the two would suggest a spicy game night first?",
-  "name": "Who of the two would suggest a spicy game night first?"
- },
- {
   "id": 601,
   "theme": "loveIntimacy",
   "difficulty": "hard",
@@ -4814,14 +4686,6 @@
   "type": "this_or_that",
   "you": "Secret Vegas wedding or big wedding with everyone?",
   "name": "For {name}: secret Vegas wedding or big wedding with everyone?"
- },
- {
-  "id": 603,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "yes_no",
-  "you": "Would you kiss your partner on a giant kiss cam?",
-  "name": "Would {name} kiss their partner on a giant kiss cam?"
  },
  {
   "id": 604,
@@ -9716,18 +9580,6 @@
   ]
  },
  {
-  "id": 1189,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "You’re about to kiss and bump noses. What do you do straight after?",
-  "options": [
-   "I pull back and say “Take two.” We’ll keep the blooper reel to ourselves.",
-   "I kiss your nose. That’s step one of the repair job.",
-   "I take a laugh break. The kiss can resume after the interval."
-  ]
- },
- {
   "id": 1190,
   "theme": "loveIntimacy",
   "difficulty": "medium",
@@ -9737,18 +9589,6 @@
    "I look for the first compliment. I want to see if I saw it coming.",
    "I find the first plan to meet up. How many days did that take again?",
    "I scroll to the first joke. I want to see if it still holds up."
-  ]
- },
- {
-  "id": 1191,
-  "theme": "loveIntimacy",
-  "difficulty": "medium",
-  "type": "choice",
-  "question": "You’ve had a great night out together. In the lift, you’ve got thirty seconds left. What do you do?",
-  "options": [
-   "I restart the chorus we sang on the way home. Even without the words.",
-   "I sneak in a kiss before the bags and shoes take over.",
-   "I suggest a selfie. Lift lighting is our own special filter."
   ]
  },
  {
@@ -9785,18 +9625,6 @@
    "I tell the origin story. It starts with “Remember that croissant?”",
    "I ask if I have a secret nickname too. It’s my turn to find out.",
    "I own it and start saying it out loud. Might as well enjoy it now."
-  ]
- },
- {
-  "id": 1195,
-  "theme": "loveIntimacy",
-  "difficulty": "hard",
-  "type": "choice",
-  "question": "Your partner asks when you wanted a kiss but didn’t dare say so. Which moment do you pick?",
-  "options": [
-   "I pick the night we kept talking in the doorway for twenty extra minutes.",
-   "I pick the laughing fit in the kitchen, just as dinner started to burn.",
-   "I pick the ride where you fell asleep on my shoulder before the last stop."
   ]
  }
 ]

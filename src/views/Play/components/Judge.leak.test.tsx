@@ -8,8 +8,6 @@ const game: TGameAt<'judge'> = {
   ctx: {
     roster: [{ teamId: 't1', avatarId: 'otters', players: ['A', 'B'] }],
     mode: 'flash',
-    difficulty: 'mix',
-    themes: [],
     deck: [{ id: 1, type: 'open' }],
     scores: {},
     history: [],
@@ -18,7 +16,7 @@ const game: TGameAt<'judge'> = {
   },
   step: { kind: 'judge', q: 0, couple: 0, secrets: { [answerKey('t1', 1)]: 'Paris' } },
 };
-const question = { id: 1, theme: 'childhood' as const, difficulty: 'easy' as const, type: 'open' as const, you: 'q', name: 'q' };
+const question = { id: 1, type: 'open' as const, you: 'q', name: 'q' };
 
 // Judge has one effect: a one-shot reveal cue on mount. No timers, no listeners.
 describe('Judge — no leaks', () => {

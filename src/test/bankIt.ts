@@ -1,4 +1,5 @@
 import { ZQuestionSchema, type TQuestion } from '@/shared/questions/domain/types';
+import { isBankDifficulty, isBankTheme, type TRawRow } from './bankLabels';
 
 /**
  * Test support for the Italian question bank (P15 round I1): a PURE validator that holds a translated bank to the contract in
@@ -7,7 +8,8 @@ import { ZQuestionSchema, type TQuestion } from '@/shared/questions/domain/types
  *
  * `validateTranslatedBank(target, fr, rules)` returns every problem found (empty = sound), each with the row id (null when the
  * problem is not about one row), so a batch can be fixed row by row. Rules checked, per row unless said otherwise:
- *  - schema: parses with the real `ZQuestionSchema` and carries no key beyond the ones its type allows;
+ *  - schema: parses with the real `ZQuestionSchema`, carries no key beyond the ones its type allows, and its editorial labels are
+ *    known (`theme` one of the 12 ids, `difficulty` easy / medium / hard: the game does not read them, so they are checked on the raw row);
  *  - rows (whole bank): same ids, same order as FR; per row same theme, difficulty, type and, for `choice`, option count;
  *  - `{name}`: classic `you` has none; `who_of_two`: `name === you`; other classic types: exactly one `{name}` in `name`;
  *    `choice`: no `{name}` in `question` or options; no other `{...}` slot anywhere;
@@ -113,13 +115,17 @@ const fieldsOf = (q: TQuestion): TField[] =>
 const asId = (raw: unknown): number | null =>
   typeof raw === 'object' && raw !== null && typeof (raw as { id?: unknown }).id === 'number' ? (raw as { id: number }).id : null;
 
-function rowProblems(q: TQuestion, ref: TQuestion | undefined, rules: TBankRules): TBankProblem[] {
+type TRow = { q: TQuestion; raw: TRawRow };
+
+function rowProblems({ q, raw }: TRow, refRow: TRow | undefined, rules: TBankRules): TBankProblem[] {
+  const ref = refRow?.q;
   const out: TBankProblem[] = [];
   const add = (rule: TBankRule, message: string) => out.push({ id: q.id, rule, message });
 
   if (ref) {
-    if (q.theme !== ref.theme) add('theme', `theme ${q.theme} differs from FR ${ref.theme}`);
-    if (q.difficulty !== ref.difficulty) add('difficulty', `difficulty ${q.difficulty} differs from FR ${ref.difficulty}`);
+    const refRaw = refRow!.raw;
+    if (raw['theme'] !== refRaw['theme']) add('theme', `theme ${String(raw['theme'])} differs from FR ${String(refRaw['theme'])}`);
+    if (raw['difficulty'] !== refRaw['difficulty']) add('difficulty', `difficulty ${String(raw['difficulty'])} differs from FR ${String(refRaw['difficulty'])}`);
     if (q.type !== ref.type) add('type', `type ${q.type} differs from FR ${ref.type}`);
     if (q.type === 'choice' && ref.type === 'choice' && q.options.length !== ref.options.length) {
       add('options', `${q.options.length} options, FR has ${ref.options.length}`);
@@ -173,12 +179,14 @@ function rowProblems(q: TQuestion, ref: TQuestion | undefined, rules: TBankRules
   return out;
 }
 
-export function validateTranslatedBank(target: readonly unknown[], fr: readonly TQuestion[], rules: TBankRules): TBankProblem[] {
+/** `fr`: the raw rows of the French file (the labels are read from them, the schema drops them). */
+export function validateTranslatedBank(target: readonly unknown[], fr: readonly unknown[], rules: TBankRules): TBankProblem[] {
   const out: TBankProblem[] = [];
   if (!Array.isArray(target)) return [{ id: null, rule: 'schema', message: 'the bank is not an array' }];
 
-  const frById = new Map(fr.map((q) => [q.id, q]));
-  const rows: TQuestion[] = [];
+  const frRows: TRow[] = fr.map((raw) => ({ q: ZQuestionSchema.parse(raw), raw: raw as TRawRow }));
+  const frById = new Map(frRows.map((row) => [row.q.id, row]));
+  const rows: TRow[] = [];
   for (const raw of target) {
     const parsed = ZQuestionSchema.safeParse(raw);
     if (!parsed.success) {
@@ -192,7 +200,12 @@ export function validateTranslatedBank(target: readonly unknown[], fr: readonly 
       out.push({ id: parsed.data.id, rule: 'schema', message: `unexpected key(s): ${extra.join(', ')}` });
       continue;
     }
-    rows.push(parsed.data);
+    const labels = raw as TRawRow;
+    if (!isBankTheme(labels['theme']) || !isBankDifficulty(labels['difficulty'])) {
+      out.push({ id: parsed.data.id, rule: 'schema', message: 'theme or difficulty is not a known label' });
+      continue;
+    }
+    rows.push({ q: parsed.data, raw: labels });
   }
 
   // rows: ids and order (over every row that was an object with an id)
@@ -203,19 +216,19 @@ export function validateTranslatedBank(target: readonly unknown[], fr: readonly 
     seen.add(id);
     if (!frById.has(id)) out.push({ id, rule: 'ids', message: 'id is not in FR' });
   }
-  for (const { id } of fr) if (!seen.has(id)) out.push({ id, rule: 'ids', message: 'id is missing (it is in FR)' });
-  const clean = out.every((p) => p.rule !== 'ids') && ids.length === fr.length;
-  if (clean && ids.some((id, i) => id !== fr[i]!.id)) out.push({ id: null, rule: 'order', message: 'ids are not in FR order' });
+  for (const { q } of frRows) if (!seen.has(q.id)) out.push({ id: q.id, rule: 'ids', message: 'id is missing (it is in FR)' });
+  const clean = out.every((p) => p.rule !== 'ids') && ids.length === frRows.length;
+  if (clean && ids.some((id, i) => id !== frRows[i]!.q.id)) out.push({ id: null, rule: 'order', message: 'ids are not in FR order' });
 
-  for (const q of rows) out.push(...rowProblems(q, frById.get(q.id), rules));
+  for (const row of rows) out.push(...rowProblems(row, frById.get(row.q.id), rules));
 
   // duplicates (a pair that FR duplicates itself is tolerated)
   const key = (q: TQuestion) => (q.type === 'choice' ? q.question : q.you).trim().toLowerCase();
   const groups = new Map<string, TQuestion[]>();
-  for (const q of rows) groups.set(key(q), [...(groups.get(key(q)) ?? []), q]);
+  for (const { q } of rows) groups.set(key(q), [...(groups.get(key(q)) ?? []), q]);
   for (const group of groups.values()) {
     if (group.length < 2) continue;
-    const refs = group.map((q) => frById.get(q.id));
+    const refs = group.map((q) => frById.get(q.id)?.q);
     const frAlsoDuplicates = refs.every((r) => r !== undefined) && new Set(refs.map((r) => key(r!))).size === 1;
     if (frAlsoDuplicates) continue;
     for (const q of group.slice(1)) out.push({ id: q.id, rule: 'duplicate', message: `same text as #${group[0]!.id}` });

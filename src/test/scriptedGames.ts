@@ -21,7 +21,7 @@ export function observeGame(game: TGame): TNormStep {
 }
 
 export function startOf(c: TGoldenCase): TGame {
-  return newGame({ roster: goldenRoster(c.couples), mode: c.mode, difficulty: 'mix', themes: [], deck: c.deck });
+  return newGame({ roster: goldenRoster(c.couples), mode: c.mode, deck: c.deck });
 }
 
 /** Play a golden case to `final` with the scripted policy (`act`: default the bare reducer); returns every game shown. */
