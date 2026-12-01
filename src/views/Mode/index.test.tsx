@@ -34,7 +34,7 @@ describe('ModeView', () => {
   it.each([
     ['dilemma', en['mode.dilemma.name']],
     ['ultime', en['mode.ultime.name']],
-  ])('%s is saved in the draft and opens /intro (the route guard forwards a mode without a script)', (mode, name) => {
+  ])('%s is saved in the draft and opens /intro', (mode, name) => {
     const view = renderWithApp(<ModeView />, { draft: { roster } });
     fireEvent.click(card(name));
     expect(view.app.draft.get().mode).toBe(mode);

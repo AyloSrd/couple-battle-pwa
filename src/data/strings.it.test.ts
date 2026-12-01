@@ -15,9 +15,9 @@ const dict = italian as Record<string, string>;
 const frDict = fr as Record<string, string>;
 const slots = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
-/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (290 entries: the `legal.privacy` link label, the 13 new `howto.*` keys of the principles page and the 26 `intro.*` keys of the Intro screen included): the app's text. */
-const SHARED_SHA256 = 'd38eb9db16c45976ef48948ee21ee0650e8fdf6f133683d4915575269cf072d1';
-const SHARED_COUNT = 290;
+/** sha-256 of `JSON.stringify` of the [key, value] entries, keys sorted, WITHOUT `common.step` and `legal.body` (301 entries: the `legal.privacy` link label, the 13 new `howto.*` keys of the principles page and the 37 `intro.*` keys of the Intro screen included): the app's text. */
+const SHARED_SHA256 = '402f1a8dcb330185acbbaf454afddf0e1786464815682f8fa84b7c01670505de';
+const SHARED_COUNT = 301;
 const CONTACT = 'support.couple.battle' + '@gmail.com';
 /** The app's legal text with its three differences applied, the same ones as in fr / en / es: the support address, "sito" for "app", "browser" for "iPhone". */
 const LEGAL_BODY =
@@ -41,6 +41,7 @@ const SAME_AS_FR_ALLOWED: readonly string[] = [
   'final.mismatch',
   'howto.flash.name',
   'howto.flash.title',
+  'intro.ultime.final',
   'mode.dilemma.dur',
   'mode.flash.dur',
   'mode.flash.name',
@@ -84,7 +85,7 @@ describe('strings.it.ts: shape', () => {
 });
 
 describe('strings.it.ts: the iPhone app\'s text, copied', () => {
-  it('every value but `legal.body` is the app\'s (one hash over the 290 shared entries)', () => {
+  it('every value but `legal.body` is the app\'s (one hash over the 301 shared entries)', () => {
     const entries = Object.entries(dict).filter(([key]) => key !== 'common.step' && key !== 'legal.body').sort(([a], [b]) => (a < b ? -1 : 1));
     expect(entries).toHaveLength(SHARED_COUNT);
     expect(createHash('sha256').update(JSON.stringify(entries)).digest('hex')).toBe(SHARED_SHA256);
@@ -100,7 +101,7 @@ describe('strings.it.ts: not French', () => {
   it('the allow-list only names keys that exist in FR (green on purpose: it cannot grow quietly)', () => {
     expect(SAME_AS_FR_ALLOWED.filter((key) => !(key in frDict))).toEqual([]);
     expect(new Set(SAME_AS_FR_ALLOWED).size).toBe(SAME_AS_FR_ALLOWED.length);
-    expect(SAME_AS_FR_ALLOWED.length).toBeLessThanOrEqual(17);
+    expect(SAME_AS_FR_ALLOWED.length).toBeLessThanOrEqual(18);
   });
 });
 

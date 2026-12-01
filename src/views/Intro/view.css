@@ -420,6 +420,76 @@
   top: calc(var(--u) * 94);
 }
 
+/* ---------- Ultime scene ---------- */
+/* the programme: four white rows (badge, icon, three texts); the last one, the final, is violet */
+.cb-intro-row {
+  width: calc(var(--u) * 338);
+  height: calc(var(--u) * 86);
+  box-sizing: border-box;
+  padding: 0 calc(var(--u) * 12);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 10);
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: calc(var(--u) * 16);
+  background: #fff;
+  box-shadow: 0 calc(var(--u) * 3) 0 var(--cb-violet-950);
+}
+.cb-intro-badge {
+  flex: none;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: calc(var(--u) * 2) solid var(--cb-violet-950);
+  border-radius: 50%;
+  background: var(--cb-gold-hi);
+  /* its own colour: the final row's text is white */
+  color: var(--cb-violet-950);
+  font: 800 calc(var(--u) * 18) / 1 var(--cb-font-display);
+}
+.cb-intro-row-icon {
+  flex: none;
+  width: calc(var(--u) * 46);
+  height: calc(var(--u) * 46);
+}
+.cb-intro-row-crown {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--u) * 30);
+  line-height: 1;
+}
+.cb-intro-row-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.cb-intro-row-text small {
+  color: #7a4fe0;
+  font: 800 calc(var(--u) * 10) / 1.2 var(--cb-font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cb-intro-row-text strong {
+  font: 800 calc(var(--u) * 19) / 1.1 var(--cb-font-display);
+}
+.cb-intro-row-text span {
+  color: #7a4fe0;
+  font: 700 calc(var(--u) * 12) / 1.2 var(--cb-font-ui);
+}
+.cb-intro-row--final {
+  background: #3712b8;
+  color: #fff;
+}
+.cb-intro-row--final small {
+  color: var(--cb-gold-hi);
+}
+.cb-intro-row--final .cb-intro-row-text span {
+  color: #e9deff;
+}
+
 /* short phones (375 x 667): a smaller title and captions, the rest is the picture's shrink */
 @media (max-height: 700px) {
   .cb-v-intro {

@@ -7,21 +7,22 @@ import { Captions } from './Captions';
 import { DilemmaScene } from './DilemmaScene';
 import { FlashScene } from './FlashScene';
 import { Track } from './Track';
+import { UltimeScene } from './UltimeScene';
 import { usePlay } from './usePlay';
 
-// One scene per mode with a storyboard; a mode without one draws nothing.
-const SCENES: Partial<Record<TMode, FC<{ script: TScript }>>> = {
+const SCENES: Record<TMode, FC<{ script: TScript }>> = {
   [Mode.Flash]: FlashScene,
   [Mode.Dilemma]: DilemmaScene,
+  [Mode.Ultime]: UltimeScene,
 };
 
-/** A mode's storyboard as a picture: captions above, the animated scene in a cream box. */
+/** A mode's storyboard as a picture: captions above, the scene in a cream box (animated, unless it is a still). */
 export const Stage: FC<{ script: TScript }> = ({ script }) => {
   const t = useT();
   const root = useRef<HTMLDivElement>(null);
-  // Decided once, when the screen opens: still means the poster and the steps as a list.
+  // Decided once, when the screen opens: still means the poster and the steps as a list (a storyboard with no duration is always still).
   const reduced = usePrefersReducedMotion();
-  const moving = !reduced && typeof Element.prototype.animate === 'function';
+  const moving = script.duration > 0 && !reduced && typeof Element.prototype.animate === 'function';
   const play = usePlay(root, script, moving);
   const Scene = SCENES[script.mode];
 
@@ -39,7 +40,7 @@ export const Stage: FC<{ script: TScript }> = ({ script }) => {
       <Captions script={script} moving={moving} onPrev={handlePrev} onNext={handleNext} />
       <div className="cb-intro-stage" role="img" aria-label={t(script.alt)} data-testid="intro-stage">
         <Track script={script} id="stage" className="cb-intro-play">
-          {Scene && <Scene script={script} />}
+          <Scene script={script} />
         </Track>
       </div>
     </div>

@@ -5,8 +5,8 @@ import { es } from './strings.es';
 import { it as italian } from './strings.it';
 
 /**
- * "Intro" screen (Flash and Dilemma storyboards): the titles, the steps, the pictures' alt texts, the questions, the Flash guesses and answers,
- * the vote chips and the card label (26 keys). The 26 texts are pinned verbatim in four languages, then the wording and hygiene
+ * "Intro" screen (Flash, Dilemma and Ultime storyboards): the titles, the steps, the pictures' alt texts, the questions, the Flash guesses and answers,
+ * the vote chips, the card label and the Ultime programme (37 keys). The 37 texts are pinned verbatim in four languages, then the wording and hygiene
  * rules run over EVERY `intro.*` string.
  */
 
@@ -37,6 +37,17 @@ const NEW_KEYS = [
   'intro.question',
   'intro.step.next',
   'intro.step.prev',
+  'intro.ultime.alt',
+  'intro.ultime.final',
+  'intro.ultime.r1',
+  'intro.ultime.r2',
+  'intro.ultime.r3',
+  'intro.ultime.r4',
+  'intro.ultime.rapid',
+  'intro.ultime.round',
+  'intro.ultime.step1',
+  'intro.ultime.step2',
+  'intro.ultime.title',
   'intro.vote.close',
   'intro.vote.exact',
   'intro.vote.miss',
@@ -67,6 +78,17 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.question': 'Question {n}',
     'intro.step.next': 'Étape suivante',
     'intro.step.prev': 'Étape précédente',
+    'intro.ultime.alt': "Image : le programme de l'Ultime. Manches 1 et 2 en Flash, manche 3 en Dilemme, puis une finale en rafale où les autres jugent.",
+    'intro.ultime.final': 'Finale',
+    'intro.ultime.r1': "L'un répond, son duo devine",
+    'intro.ultime.r2': 'On échange les rôles',
+    'intro.ultime.r3': '3, 2, 1… on pointe',
+    'intro.ultime.r4': 'Les autres jugent 💖 ou 💀',
+    'intro.ultime.rapid': 'En rafale',
+    'intro.ultime.round': 'Manche {n}',
+    'intro.ultime.step1': 'Un mélange de Flash et de Dilemme.',
+    'intro.ultime.step2': 'Trois manches, puis une finale en rafale 👑',
+    'intro.ultime.title': 'Comment on joue en Ultime ?',
     'intro.vote.close': 'Presque +1',
     'intro.vote.exact': 'Exact +2',
     'intro.vote.miss': 'Raté 0',
@@ -95,6 +117,17 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.question': 'Question {n}',
     'intro.step.next': 'Next step',
     'intro.step.prev': 'Previous step',
+    'intro.ultime.alt': 'Picture: the Ultimate programme. Rounds 1 and 2 are Flash, round 3 is Dilemma, then a rapid-fire finale judged by the others.',
+    'intro.ultime.final': 'Finale',
+    'intro.ultime.r1': 'One answers, their partner guesses',
+    'intro.ultime.r2': 'Swap roles',
+    'intro.ultime.r3': '3, 2, 1… point',
+    'intro.ultime.r4': 'The others judge 💖 or 💀',
+    'intro.ultime.rapid': 'Rapid-fire',
+    'intro.ultime.round': 'Round {n}',
+    'intro.ultime.step1': 'A mix of Flash and Dilemma.',
+    'intro.ultime.step2': 'Three rounds, then a rapid-fire finale 👑',
+    'intro.ultime.title': 'How do you play Ultimate?',
     'intro.vote.close': 'Close +1',
     'intro.vote.exact': 'Exact +2',
     'intro.vote.miss': 'Missed 0',
@@ -123,6 +156,17 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.question': 'Pregunta {n}',
     'intro.step.next': 'Paso siguiente',
     'intro.step.prev': 'Paso anterior',
+    'intro.ultime.alt': 'Imagen: el programa del Definitivo. Rondas 1 y 2 en Flash, ronda 3 en Dilema, y después una final en ráfaga que juzga el resto.',
+    'intro.ultime.final': 'Final',
+    'intro.ultime.r1': 'Uno responde, su pareja adivina',
+    'intro.ultime.r2': 'Se cambian los papeles',
+    'intro.ultime.r3': '3, 2, 1… a señalar',
+    'intro.ultime.r4': 'El resto juzga 💖 o 💀',
+    'intro.ultime.rapid': 'En ráfaga',
+    'intro.ultime.round': 'Ronda {n}',
+    'intro.ultime.step1': 'Una mezcla de Flash y Dilema.',
+    'intro.ultime.step2': 'Tres rondas y una final en ráfaga 👑',
+    'intro.ultime.title': '¿Cómo se juega a Definitivo?',
     'intro.vote.close': 'Casi +1',
     'intro.vote.exact': 'Exacto +2',
     'intro.vote.miss': 'Fallo 0',
@@ -151,6 +195,17 @@ const EXPECTED: Record<(typeof codes)[number], Record<(typeof NEW_KEYS)[number],
     'intro.question': 'Domanda {n}',
     'intro.step.next': 'Passo successivo',
     'intro.step.prev': 'Passo precedente',
+    'intro.ultime.alt': 'Immagine: il programma del Definitivo. Round 1 e 2 in Flash, round 3 in Dilemma, poi una finale a raffica giudicata dagli altri.',
+    'intro.ultime.final': 'Finale',
+    'intro.ultime.r1': 'Uno risponde, il partner indovina',
+    'intro.ultime.r2': 'Ci si scambia i ruoli',
+    'intro.ultime.r3': '3, 2, 1… si indica',
+    'intro.ultime.r4': 'Gli altri giudicano 💖 o 💀',
+    'intro.ultime.rapid': 'A raffica',
+    'intro.ultime.round': 'Round {n}',
+    'intro.ultime.step1': 'Un mix di Flash e Dilemma.',
+    'intro.ultime.step2': 'Tre round, poi una finale a raffica 👑',
+    'intro.ultime.title': 'Come si gioca a Definitivo?',
     'intro.vote.close': 'Quasi +1',
     'intro.vote.exact': 'Esatto +2',
     'intro.vote.miss': 'Mancato 0',
@@ -169,12 +224,12 @@ const FORBIDDEN: Record<string, string[]> = {
   otherGames: ['undercover', 'monopoly', 'taboo', 'tabou', 'pictionary', 'scrabble', 'cluedo', 'cranium', 'trivial pursuit', "time's up", 'cards against humanity'],
 };
 
-describe('intro strings: the 26 keys', () => {
+describe('intro strings: the 37 keys', () => {
   it.each(codes)('%s: exact text', (code) => {
     for (const key of NEW_KEYS) expect(dicts[code][key], `${code} ${key}`).toBe(EXPECTED[code][key]);
   });
 
-  it('the same 26 keys exist in all four dictionaries, and no other intro.* key', () => {
+  it('the same 37 keys exist in all four dictionaries, and no other intro.* key', () => {
     for (const code of codes) {
       const present = NEW_KEYS.filter((key) => key in dicts[code]);
       expect(present, code).toEqual([...NEW_KEYS]);
@@ -182,11 +237,12 @@ describe('intro strings: the 26 keys', () => {
     }
   });
 
-  it.each(codes)('%s: intro.question has exactly one {n}, and no other intro.* string has a placeholder', (code) => {
+  it.each(codes)('%s: intro.question and intro.ultime.round have exactly one {n}, and no other intro.* string has a placeholder', (code) => {
     expect(dicts[code]['intro.question']!.match(/\{n\}/g)).toHaveLength(1);
+    expect(dicts[code]['intro.ultime.round']!.match(/\{n\}/g)).toHaveLength(1);
     for (const [key, value] of introEntries(code)) {
       const slots = value.match(/\{[^}]*\}/g) ?? [];
-      expect(slots, `${code} ${key}`).toEqual(key === 'intro.question' ? ['{n}'] : []);
+      expect(slots, `${code} ${key}`).toEqual(key === 'intro.question' || key === 'intro.ultime.round' ? ['{n}'] : []);
     }
   });
 });
