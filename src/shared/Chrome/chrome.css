@@ -744,7 +744,7 @@ button.cb-chip {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 160px;
+  min-width: 96px;
   background: var(--cb-surface);
   border: var(--cb-outline-w) solid var(--cb-outline);
   border-radius: var(--cb-r-sm);
