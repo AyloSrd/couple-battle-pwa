@@ -1,7 +1,7 @@
 # Couple Battle — Frontend Architecture (LAW)
 
 > This document is the **architecture contract** for the codebase. The generic document below
-> (from Luca, verbatim, starting at "# Frontend architecture") defines the structure; this preamble
+> (from the project lead, verbatim, starting at "# Frontend architecture") defines the structure; this preamble
 > pins the stack and maps the generic examples onto Couple Battle. When in doubt, this file wins
 > over convenience. It is deliberately more architecture than an MVP needs — that is intentional:
 > when a server is added later, only adapters and the container change.

@@ -87,15 +87,15 @@ describe('setup wizard — NAMES validation per step', () => {
   })();
 
   it('blocks with "required" when a name is empty', () => {
-    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Luca' });
+    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Dave' });
     s = reduceSetup(s, { type: 'confirmNames' }); // name2 still empty
     expect(s.error).toBe('required');
     expect(s.step).toBe('names');
   });
 
   it('blocks with "duplicate" on a same-couple repeat (trim + case-insensitive)', () => {
-    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Luca' });
-    s = reduceSetup(s, { type: 'setName', which: 2, value: ' luca ' });
+    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Dave' });
+    s = reduceSetup(s, { type: 'setName', which: 2, value: ' dave ' });
     s = reduceSetup(s, { type: 'confirmNames' });
     expect(s.error).toBe('duplicate');
     expect(s.step).toBe('names');
@@ -103,26 +103,26 @@ describe('setup wizard — NAMES validation per step', () => {
 
   it('blocks a duplicate across couples (whole roster)', () => {
     const start = reduceSetup(initSetup(), { type: 'pickCount', count: 2 });
-    const c0 = buildCouple(start, 'otters', 'Luca', 'Morgane');
+    const c0 = buildCouple(start, 'otters', 'Dave', 'Scarlett');
     const onTeam1 = reduceSetup(c0, { type: 'confirmPass' });
     let s = reduceSetup(onTeam1, { type: 'selectAvatar', avatarId: 'lions' });
     s = reduceSetup(s, { type: 'confirmTeam' });
     s = reduceSetup(s, { type: 'setName', which: 1, value: 'Alex' });
-    s = reduceSetup(s, { type: 'setName', which: 2, value: 'MORGANE' });
+    s = reduceSetup(s, { type: 'setName', which: 2, value: 'SCARLETT' });
     s = reduceSetup(s, { type: 'confirmNames' });
     expect(s.error).toBe('duplicate');
   });
 
   it('S10: a name made only of invisible characters counts as empty', () => {
-    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Luca' });
+    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Dave' });
     s = reduceSetup(s, { type: 'setName', which: 2, value: ' \u200b\u202e\u2066 ' });
     s = reduceSetup(s, { type: 'confirmNames' });
     expect(s.error).toBe('required');
   });
 
   it('S10: invisible / bidi characters cannot disguise a duplicate', () => {
-    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Luca' });
-    s = reduceSetup(s, { type: 'setName', which: 2, value: 'Lu\u200bca' });
+    let s = reduceSetup(onNames, { type: 'setName', which: 1, value: 'Dave' });
+    s = reduceSetup(s, { type: 'setName', which: 2, value: 'Da\u200bve' });
     s = reduceSetup(s, { type: 'confirmNames' });
     expect(s.error).toBe('duplicate');
   });
@@ -137,7 +137,7 @@ describe('setup wizard — NAMES validation per step', () => {
   it('editing a name clears a standing error', () => {
     let s = reduceSetup(onNames, { type: 'confirmNames' }); // required
     expect(s.error).toBe('required');
-    s = reduceSetup(s, { type: 'setName', which: 1, value: 'Luca' });
+    s = reduceSetup(s, { type: 'setName', which: 1, value: 'Dave' });
     expect(s.error).toBeNull();
   });
 });
@@ -174,13 +174,13 @@ describe('setup wizard — back navigation keeps state', () => {
     let s = reduceSetup(initSetup(), { type: 'pickCount', count: 2 });
     s = reduceSetup(s, { type: 'selectAvatar', avatarId: 'otters' });
     s = reduceSetup(s, { type: 'confirmTeam' });
-    s = reduceSetup(s, { type: 'setName', which: 1, value: 'Luca' });
-    s = reduceSetup(s, { type: 'setName', which: 2, value: 'Morgane' });
+    s = reduceSetup(s, { type: 'setName', which: 1, value: 'Dave' });
+    s = reduceSetup(s, { type: 'setName', which: 2, value: 'Scarlett' });
     s = reduceSetup(s, { type: 'back' });
     expect(s.step).toBe('team');
     expect(s.avatar).toBe('otters');
-    expect(s.name1).toBe('Luca');
-    expect(s.name2).toBe('Morgane');
+    expect(s.name1).toBe('Dave');
+    expect(s.name2).toBe('Scarlett');
   });
 
   it('TEAM back on couple 0 → count step', () => {
@@ -191,29 +191,29 @@ describe('setup wizard — back navigation keeps state', () => {
 
   it('TEAM back on a later couple → previous couple NAMES restored, others kept', () => {
     const start = reduceSetup(initSetup(), { type: 'pickCount', count: 3 });
-    const c0 = buildCouple(start, 'otters', 'Luca', 'Morgane'); // → pass (couple 1)
+    const c0 = buildCouple(start, 'otters', 'Dave', 'Scarlett'); // → pass (couple 1)
     const onTeam1 = reduceSetup(c0, { type: 'confirmPass' });
     const back = reduceSetup(onTeam1, { type: 'back' });
     expect(back.step).toBe('names');
     expect(back.coupleIdx).toBe(0);
     expect(back.avatar).toBe('otters');
-    expect(back.name1).toBe('Luca');
-    expect(back.name2).toBe('Morgane');
+    expect(back.name1).toBe('Dave');
+    expect(back.name2).toBe('Scarlett');
     expect(back.teams).toEqual([]); // popped back into the draft, not lost
   });
 
   it('PASS back → previous couple NAMES restored', () => {
     const start = reduceSetup(initSetup(), { type: 'pickCount', count: 3 });
-    const c0 = buildCouple(start, 'otters', 'Luca', 'Morgane'); // step pass
+    const c0 = buildCouple(start, 'otters', 'Dave', 'Scarlett'); // step pass
     const back = reduceSetup(c0, { type: 'back' });
     expect(back.step).toBe('names');
     expect(back.coupleIdx).toBe(0);
-    expect(back.name1).toBe('Luca');
+    expect(back.name1).toBe('Dave');
   });
 
   it('re-confirming after a back re-adds the couple with a stable teamId', () => {
     const start = reduceSetup(initSetup(), { type: 'pickCount', count: 2 });
-    const c0 = buildCouple(start, 'otters', 'Luca', 'Morgane');
+    const c0 = buildCouple(start, 'otters', 'Dave', 'Scarlett');
     const back = reduceSetup(reduceSetup(c0, { type: 'confirmPass' }), { type: 'back' });
     const again = reduceSetup(back, { type: 'confirmNames' });
     expect(again.step).toBe('pass');
@@ -223,8 +223,8 @@ describe('setup wizard — back navigation keeps state', () => {
 
 describe('hasDuplicateName', () => {
   it('detects trimmed, case-insensitive repeats', () => {
-    expect(hasDuplicateName(['Luca', 'Morgane'])).toBe(false);
-    expect(hasDuplicateName(['Luca', ' luca '])).toBe(true);
+    expect(hasDuplicateName(['Dave', 'Scarlett'])).toBe(false);
+    expect(hasDuplicateName(['Dave', ' dave '])).toBe(true);
     expect(hasDuplicateName(['A', 'B', 'C', 'a'])).toBe(true);
   });
 });

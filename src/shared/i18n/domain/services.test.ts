@@ -5,7 +5,7 @@ import { interpolate, teamKey } from './services';
 
 describe('interpolate', () => {
   it('replaces a single placeholder', () => {
-    expect(interpolate('Salut {name} !', { name: 'Morgane' })).toBe('Salut Morgane !');
+    expect(interpolate('Salut {name} !', { name: 'Scarlett' })).toBe('Salut Scarlett !');
   });
 
   it('replaces multiple and repeated placeholders', () => {

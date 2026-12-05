@@ -76,11 +76,11 @@ describe('questionText — addressee variant per screen', () => {
   });
 
   it('guess/judge render the "name" variant with the answerer interpolated', () => {
-    expect(questionText(q, 'name', 'Morgane')).toBe("C'est quoi le petit-déj classique de Morgane ?");
+    expect(questionText(q, 'name', 'Scarlett')).toBe("C'est quoi le petit-déj classique de Scarlett ?");
   });
 
   it('leaves no {name} slot once interpolated', () => {
-    expect(questionText(q, 'name', 'Luca')).not.toContain('{name}');
+    expect(questionText(q, 'name', 'Dave')).not.toContain('{name}');
   });
 
   it('who_of_two: both variants are the identical group phrasing', () => {
