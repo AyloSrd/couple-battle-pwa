@@ -135,10 +135,10 @@ describe('HomeView — language menu', () => {
     vi.unstubAllGlobals();
   });
 
-  it('lists four languages in LANGS order (Français, English, Español, Italiano); picking Italiano turns Home Italian and saves it', () => {
+  it('lists four languages in LANGS order (a flag and a code each); picking Italiano turns Home Italian and saves it', () => {
     const app = mount();
     fireEvent.click(screen.getByRole('button', { name: en['settings.language'] }));
-    expect(screen.getAllByRole('button').filter((b) => b.closest('.cb-lang-menu')).map((b) => b.textContent)).toEqual(['Français', 'English', 'Español', 'Italiano']);
+    expect(screen.getAllByRole('button').filter((b) => b.closest('.cb-lang-menu')).map((b) => b.textContent)).toEqual(['🇫🇷 FR', '🇬🇧 EN', '🇪🇸 ES', '🇮🇹 IT']);
 
     fireEvent.click(screen.getByRole('button', { name: 'Italiano' }));
     expect(screen.getByRole('button', { name: italian['settings.language'] })).toHaveTextContent('IT');

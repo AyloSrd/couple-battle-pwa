@@ -29,12 +29,13 @@ describe('LanguagePicker — menu (Home)', () => {
     expectSynced(app.store, app.api);
   });
 
-  it('lists the four languages by their own names, in LANGS order (fr, en, es, it), one entry each', () => {
+  it('lists the four languages as a flag and a code, in LANGS order (fr, en, es, it), one entry each, each named by its language for assistive tech', () => {
     renderScreen(<LanguagePicker variant="menu" />, 'en');
     fireEvent.click(chip());
     const entries = within(screen.getByRole('list')).getAllByRole('button');
-    expect(entries.map((entry) => entry.textContent)).toEqual(LANGS.map((code) => LANG_NAMES[code]));
-    expect(entries.map((entry) => entry.textContent)).toEqual(['Français', 'English', 'Español', 'Italiano']);
+    expect(entries.map((entry) => entry.textContent)).toEqual(['🇫🇷 FR', '🇬🇧 EN', '🇪🇸 ES', '🇮🇹 IT']);
+    expect(entries.map((entry) => entry.getAttribute('aria-label'))).toEqual(LANGS.map((code) => LANG_NAMES[code]));
+    expect(entries.map((entry) => entry.getAttribute('aria-label'))).toEqual(['Français', 'English', 'Español', 'Italiano']);
     expect(entries.map((entry) => entry.getAttribute('lang'))).toEqual(['fr', 'en', 'es', 'it']);
   });
 

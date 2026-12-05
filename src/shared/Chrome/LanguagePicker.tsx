@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FC } from 'react';
-import { LANGS, LANG_NAMES, useLang, useT, type TLang } from '@/shared/i18n';
+import { LANGS, LANG_FLAGS, LANG_NAMES, useLang, useT, type TLang } from '@/shared/i18n';
 import { useSaveStore } from '@/shared/save';
 import { useSound } from '@/shared/sound';
 import { ChipButton } from './Chip';
@@ -71,7 +71,7 @@ const LanguageMenu: FC = () => {
         <ul id={listId} className="cb-lang-menu">
           {LANGS.map((l) => (
             <li key={l}>
-              <button type="button" lang={l} aria-pressed={l === lang} onClick={makeChoose(l)}>{LANG_NAMES[l]}</button>
+              <button type="button" lang={l} aria-label={LANG_NAMES[l]} aria-pressed={l === lang} onClick={makeChoose(l)}><span aria-hidden="true">{LANG_FLAGS[l]}</span> {l.toUpperCase()}</button>
             </li>
           ))}
         </ul>
