@@ -35,7 +35,7 @@ not "enterprise product".
 ## Phases
 
 Work strictly in order. **At the end of each phase: run the gate checklist, commit, then STOP and
-wait for Luca's explicit OK before starting the next phase.** Luca tests on a real phone
+wait for the project lead's explicit OK before starting the next phase.** The project lead tests on a real phone
 (`vite preview --host` on LAN, or the Pages deploy).
 
 ### Phase 0 — Repo & toolchain
@@ -111,13 +111,13 @@ Offline hard-check (airplane mode after first load → full game), install flows
 iOS hint), splash/install icons, wake lock verified on iOS+Android Safari/Chrome, `mus.menu` on
 Home, P2 sounds and charm animations (`anim.peek`, confetti), reduced-motion pass, Lighthouse PWA
 + a11y ≥ 90, final Pages deploy.
-**Gate:** Luca & Morgane play all three modes at a real dinner table from the installed icon. 🎉
+**Gate:** a real couple plays all three modes at a real dinner table from the installed icon. 🎉
 
 ## Working agreement
 
 - **Gates are hard stops.** Finish a phase, run its checks, commit, report what changed and what
-  you verified — then wait for Luca.
-- Luca will also open the code: keep commits small and messages plain; when he asks for a change,
+  you verified — then wait for the project lead.
+- The project lead will also open the code: keep commits small and messages plain; when they ask for a change,
   it lands within the architecture (never a quick hack "outside" it).
 - Never edit generated inputs in place (`questions.*.json`, `strings.*.ts`, sprites, `sounds.js`
   synthesis) — content and asset changes are made upstream by the design side and re-delivered.
